@@ -1,597 +1,731 @@
-:root {
-  --pastel-bg-1: #FFF6F9;
-  --pastel-bg-2: #FFEBF2;
-  --pastel-pill: #FFE4EE;
-  --pastel-border: #FAD1E0;
-  --pastel-accent: #F4A6C1;
-  --pastel-accent-deep: #E085A6;
-  --pastel-text-accent: #B85A7C;
-  --text-main: #5C3346;
-  --text-soft: #8F6477;
-  --white: #FFFFFF;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top left, var(--pastel-bg-2) 0%, #FFFBFD 50%, var(--pastel-bg-2) 100%);
-  color: var(--text-main);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow-x: hidden;
-  padding: 16px;
-}
-
-/* =========================================================
-   WATERCOLOR TULIP & SPARKLE BACKGROUND
-   ========================================================= */
-.tulip-backdrop {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.corner-tulips {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-}
-
-.top-right { top: -12px; right: -12px; }
-.bottom-left { bottom: -12px; left: -12px; }
-
-.sparkle {
-  position: absolute;
-  color: #FFFFFF;
-  text-shadow: 0 0 8px rgba(244, 166, 193, 0.7);
-  font-size: 18px;
-  animation: twinkle 2.8s ease-in-out infinite;
-}
-
-.s1 { top: 14%; left: 18%; animation-delay: 0s; }
-.s2 { top: 28%; right: 22%; animation-delay: 0.7s; font-size: 14px; }
-.s3 { bottom: 26%; right: 16%; animation-delay: 1.4s; }
-.s4 { bottom: 18%; left: 26%; animation-delay: 2.1s; font-size: 15px; }
-.s5 { top: 52%; left: 10%; animation-delay: 1.1s; }
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.35; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.25); }
-}
-
-/* Floating Pet Particles */
-.pet-particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-}
-
-.floating-petal {
-  position: fixed;
-  font-size: 24px;
-  animation: floatUpFade 1.5s ease-out forwards;
-  pointer-events: none;
-}
-
-@keyframes floatUpFade {
-  0%   { opacity: 1; transform: translateY(0) scale(0.7) rotate(0deg); }
-  100% { opacity: 0; transform: translateY(-110px) scale(1.3) rotate(35deg); }
-}
-
-/* =========================================================
-   CARD & SCREEN LAYOUT
-   ========================================================= */
-.app-wrapper {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 420px;
-}
-
-.card {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  border: 2.5px solid var(--pastel-border);
-  border-bottom-width: 6px;
-  border-radius: 28px;
-  padding: 26px 22px;
-  text-align: center;
-  box-shadow: 0 16px 36px rgba(224, 133, 166, 0.14);
-  animation: cardPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@keyframes cardPop {
-  from { opacity: 0; transform: scale(0.93) translateY(14px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.badge-pill {
-  display: inline-block;
-  background: var(--pastel-pill);
-  color: var(--pastel-text-accent);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-  padding: 5px 14px;
-  border-radius: 99px;
-  margin-bottom: 14px;
-}
-
-h1 {
-  font-size: 24px;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-h2 {
-  font-size: 19px;
-  font-weight: 800;
-  margin-bottom: 14px;
-}
-
-.subtitle {
-  font-size: 14px;
-  color: var(--text-soft);
-  margin-bottom: 18px;
-  line-height: 1.45;
-}
-
-/* Centered Cat Stage */
-.cat-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 12px;
-  cursor: pointer;
-}
-
-.cat-photo {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 24px;
-  border: 3px solid var(--pastel-border);
-  background: #FFFFFF;
-  box-shadow: 0 8px 18px rgba(224, 133, 166, 0.14);
-  transition: transform 0.2s ease;
-}
-
-.cat-photo:active, .doodle-stage:active {
-  transform: scale(0.92);
-}
-
-.small-cat {
-  width: 115px;
-  height: 115px;
-}
-
-.pet-hint {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--pastel-text-accent);
-  margin-top: 6px;
-}
-
-/* Form & Height Slider */
-.form-group {
-  width: 100%;
-  text-align: left;
-  margin-bottom: 18px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 13px;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-input[type="text"] {
-  width: 100%;
-  padding: 13px 14px;
-  border: 2px solid var(--pastel-border);
-  border-radius: 14px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-main);
-  background: #FFF9FB;
-  outline: none;
-}
-
-input[type="text"]:focus {
-  border-color: var(--pastel-accent);
-  background: #FFFFFF;
-}
-
-.slider-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.height-badge {
-  background: var(--pastel-pill);
-  color: var(--pastel-text-accent);
-  border: 1.5px solid var(--pastel-border);
-  font-size: 12.5px;
-  font-weight: 800;
-  padding: 3px 11px;
-  border-radius: 99px;
-}
-
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--pastel-accent-deep);
-  cursor: pointer;
-}
-
-.slider-ticks {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-soft);
-  margin-top: 4px;
-}
-
-/* Pastel Primary Button */
-.btn-pastel {
-  width: 100%;
-  background: linear-gradient(135deg, #F8B6CD, #F29AB9);
-  color: #FFFFFF;
-  border: none;
-  border-bottom: 4px solid #DC7E9F;
-  border-radius: 16px;
-  padding: 14px;
-  font-size: 15.5px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: transform 0.12s ease;
-  text-shadow: 0 1px 2px rgba(140, 60, 90, 0.25);
-}
-
-.btn-pastel:active {
-  transform: translateY(3px);
-  border-bottom-width: 1px;
-}
-
-.glow-btn {
-  animation: pulseGlow 1.8s infinite;
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 166, 193, 0.6); }
-  50% { box-shadow: 0 0 0 12px rgba(244, 166, 193, 0); }
-}
-
-/* =========================================================
-   BOMBASTIC SIDE-EYE POP-UP MODAL
-   ========================================================= */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(92, 51, 70, 0.35);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 500;
-  animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 330px;
-  background: #FFFFFF;
-  border: 3px solid var(--pastel-border);
-  border-bottom-width: 7px;
-  border-radius: 26px;
-  padding: 22px 20px;
-  text-align: center;
-  box-shadow: 0 18px 38px rgba(92, 51, 70, 0.18);
-  animation: cardPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.modal-cat-img {
-  width: 145px;
-  height: 145px;
-  object-fit: cover;
-  border-radius: 20px;
-  border: 2.5px solid var(--pastel-border);
-  margin-bottom: 14px;
-}
-
-.modal-msg {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.45;
-  margin-bottom: 18px;
-}
-
-/* =========================================================
-   SMOL HUMAN SCANNER SCREEN
-   ========================================================= */
-.scan-bar-track {
-  width: 100%;
-  height: 12px;
-  background: var(--pastel-pill);
-  border-radius: 99px;
-  overflow: hidden;
-  margin-bottom: 16px;
-}
-
-.scan-bar-fill {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, #F8B6CD, #E085A6);
-  transition: width 0.5s ease;
-}
-
-.scan-logs {
-  width: 100%;
-  text-align: left;
-  background: #FFF9FB;
-  border: 1.5px dashed var(--pastel-border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.scan-line.done {
-  color: #3D9970;
-}
-
-/* =========================================================
-   PAGE 3: 7-STAGE ESCALATING YES/NO ARENA
-   ========================================================= */
-.doodle-stage {
-  cursor: pointer;
-  margin-bottom: 6px;
-}
-
-.cat-cry-shake {
-  animation: cryTremble 0.25s infinite;
-}
-
-@keyframes cryTremble {
-  0%, 100% { transform: translateX(0) rotate(0deg); }
-  25% { transform: translateX(-2px) rotate(-1deg); }
-  75% { transform: translateX(2px) rotate(1deg); }
-}
-
-.choice-arena {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  width: 100%;
-}
-
-.btn-yes {
-  background: linear-gradient(135deg, #F8B6CD, #F29AB9);
-  color: #FFFFFF;
-  border: none;
-  border-bottom: 4px solid #DC7E9F;
-  border-radius: 16px;
-  padding: 13px 26px;
-  font-size: 17px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  z-index: 10;
-  text-shadow: 0 1px 2px rgba(140, 60, 90, 0.25);
-}
-
-.btn-yes.fullscreen-takeover {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  border-radius: 0;
-  border: none;
-  font-size: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
-
-.btn-no {
-  background: #FFF5F8;
-  color: var(--text-soft);
-  border: 2px solid var(--pastel-border);
-  border-radius: 14px;
-  padding: 11px 20px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-/* =========================================================
-   PAGE 4: HAPPY CAT VIDEO
-   ========================================================= */
-.video-frame {
-  width: 100%;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 3px solid var(--pastel-border);
-  margin-bottom: 18px;
-  background: #FFF5F8;
-}
-
-.video-frame video {
-  width: 100%;
-  display: block;
-  max-height: 290px;
-  object-fit: cover;
-}
-
-/* =========================================================
-   PAGE 5: 3D BLOOMING FLOWER + KOTIYA RECEIPT
-   ========================================================= */
-.finale-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.flower-card {
-  background: radial-gradient(circle at center, #3A1B2E 0%, #210E1A 100%);
-  border: 3px solid var(--pastel-border);
-  border-radius: 26px;
-  padding: 14px;
-  color: #FFFFFF;
-  text-align: center;
-  box-shadow: 0 16px 36px rgba(224, 133, 166, 0.2);
-}
-
-.flower-hud {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11.5px;
-  margin-bottom: 6px;
-  padding: 0 4px;
-}
-
-.hud-title {
-  font-weight: 800;
-  color: #FAD1E0;
-}
-
-.hud-counter {
-  color: #F8B6CD;
-  font-weight: 700;
-}
-
-#love-flower-canvas {
-  width: 100%;
-  height: 310px;
-  display: block;
-  border-radius: 16px;
-}
-
-.poetic-quote {
-  font-size: 12.5px;
-  font-style: italic;
-  color: #FCE7F3;
-  margin: 8px 4px 12px;
-  line-height: 1.45;
-}
-
-.audio-controls {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-.btn-mini {
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  border: 1px solid rgba(250, 209, 224, 0.45);
-  border-radius: 99px;
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* Official Kotiya Verification Receipt */
-.receipt-card {
-  background: #FFFFFF;
-  border: 2px dashed var(--pastel-accent);
-  border-radius: 20px;
-  padding: 16px 18px;
-  box-shadow: 0 10px 25px rgba(224, 133, 166, 0.12);
-  font-size: 13px;
-}
-
-.receipt-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 800;
-  font-size: 11.5px;
-  color: var(--pastel-text-accent);
-  border-bottom: 1.5px dashed var(--pastel-border);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-}
-
-.receipt-stamp {
-  background: #E3F9ED;
-  color: #2E8B57;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 10px;
-}
-
-.receipt-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 5px 0;
-  gap: 8px;
-}
-
-.receipt-row span:first-child {
-  color: var(--text-soft);
-  font-weight: 700;
-}
-
-.struck-no {
-  color: #B89BA8;
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-  text-decoration-color: #E085A6;
-  margin-right: 6px;
-}
-
-.instant-yes {
-  color: var(--pastel-text-accent);
-  font-weight: 800;
-}
-
-.receipt-footer {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1.5px dashed var(--pastel-border);
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-soft);
-}
+document.addEventListener("DOMContentLoaded", () => {
+  // =========================================================
+  // INTERACTIVE CAT PETTING + SOFT PURR SOUND
+  // =========================================================
+  const particleLayer = document.getElementById("pet-particles");
+  let audioCtx = null;
+
+  function playSoftMeow() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      const now = audioCtx.currentTime;
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+      osc.frequency.exponentialRampToValueAtTime(440, now + 0.32);
+
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    } catch (e) {}
+  }
+
+  function spawnPetParticles(x, y, symbols = ["🌼", "💛", "🌸", "✨"]) {
+    for (let i = 0; i < 6; i++) {
+      const span = document.createElement("span");
+      span.className = "floating-petal";
+      span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      span.style.left = `${x + (Math.random() * 70 - 35)}px`;
+      span.style.top = `${y + (Math.random() * 30 - 15)}px`;
+      particleLayer.appendChild(span);
+      setTimeout(() => span.remove(), 1500);
+    }
+  }
+
+  ["cat-stage-1", "cat-stage-2", "doodle-cat-box"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("click", (e) => {
+        playSoftMeow();
+        spawnPetParticles(e.clientX, e.clientY, ["🌼", "💛", "🐾"]);
+      });
+    }
+  });
+
+  // =========================================================
+  // BOMBASTIC SIDE-EYE POP-UP HELPER
+  // =========================================================
+  const roastModal = document.getElementById("roast-modal");
+  const roastModalMsg = document.getElementById("roast-modal-msg");
+  const tryAgainBtn = document.getElementById("try-again-btn");
+
+  function showRoastPopup(message) {
+    roastModalMsg.textContent = message;
+    roastModal.classList.remove("hidden");
+  }
+
+  tryAgainBtn.addEventListener("click", () => {
+    roastModal.classList.add("hidden");
+  });
+
+  // =========================================================
+  // PAGE 1: CODENAME CHECK ONLY ("Kotiya")
+  // =========================================================
+  const codenameInput = document.getElementById("codename-input");
+  const NAME_ROASTS = [
+    "Nope, this doesn't suit your personality at all",
+    "Excuse me? Who is that stranger? Type what I actually call you!",
+    "Nice try, even your government name isn't allowed here. Try again!",
+    "Are you forgetting your own nickname already? Hint: starts with K...",
+    "The cat is judging you hard right now. Enter your real codename!"
+  ];
+  let nameRoastIdx = 0;
+
+  document.getElementById("name-next-btn").addEventListener("click", () => {
+    const rawName = codenameInput.value.trim();
+    if (rawName.toLowerCase() === "kotiya") {
+      document.getElementById("page-name").classList.add("hidden");
+      document.getElementById("page-height").classList.remove("hidden");
+    } else {
+      const msg = NAME_ROASTS[nameRoastIdx % NAME_ROASTS.length];
+      nameRoastIdx++;
+      showRoastPopup(msg);
+    }
+  });
+
+  // =========================================================
+  // PAGE 2: HEIGHT SLIDER ONLY (Starts at 4.1 -> 5.5)
+  // =========================================================
+  const HEIGHT_VALUES = [
+    "4.1", "4.2", "4.3", "4.4", "4.5",
+    "4.6", "4.7", "4.8", "4.9", "4.10",
+    "5.1", "5.2", "5.3", "5.4", "5.5"
+  ];
+  const CORRECT_HEIGHT = "4.10";
+
+  const HEIGHT_ROASTS = [
+    "Stop lying, even with heels on you're nowhere near that tall.",
+    "Why are you capping so hard? Slide to your real height.",
+    "Nice try stretching your height, I know you're pocket-sized.",
+    "Caught in 4K lying about your height. Try again, shorty."
+  ];
+  let heightRoastIdx = 0;
+
+  const heightSlider = document.getElementById("height-slider");
+  const heightReadout = document.getElementById("height-readout");
+
+  function updateHeightLabel() {
+    const val = HEIGHT_VALUES[Number(heightSlider.value)];
+    heightReadout.textContent = `${val} ft`;
+  }
+
+  heightSlider.addEventListener("input", updateHeightLabel);
+  updateHeightLabel();
+
+  document.getElementById("height-next-btn").addEventListener("click", () => {
+    const chosen = HEIGHT_VALUES[Number(heightSlider.value)];
+    if (chosen === CORRECT_HEIGHT) {
+      startSmolScan();
+    } else {
+      const roast = HEIGHT_ROASTS[heightRoastIdx % HEIGHT_ROASTS.length];
+      heightRoastIdx++;
+      showRoastPopup(roast);
+    }
+  });
+
+  // =========================================================
+  // TRANSITION: "SMOL HUMAN" LOADING SCAN
+  // =========================================================
+  function startSmolScan() {
+    document.getElementById("page-height").classList.add("hidden");
+    document.getElementById("page-scan").classList.remove("hidden");
+
+    const bar = document.getElementById("scan-bar-fill");
+    const l1 = document.getElementById("scan-line-1");
+    const l2 = document.getElementById("scan-line-2");
+    const l3 = document.getElementById("scan-line-3");
+
+    setTimeout(() => {
+      bar.style.width = "35%";
+      l1.textContent = "✅ Scanning height... 4.10 ft confirmed (Pocket-sized).";
+      l1.classList.add("done");
+    }, 450);
+
+    setTimeout(() => {
+      bar.style.width = "72%";
+      l2.textContent = "✅ Checking attitude levels... Dangerously high.";
+      l2.classList.add("done");
+    }, 1150);
+
+    setTimeout(() => {
+      bar.style.width = "100%";
+      l3.textContent = "✅ Verifying cuteness... 100% Kotiya.";
+      l3.classList.add("done");
+    }, 1850);
+
+    setTimeout(() => {
+      document.getElementById("page-scan").classList.add("hidden");
+      document.getElementById("page-love-check").classList.remove("hidden");
+    }, 2500);
+  }
+
+  // =========================================================
+  // PAGE 3: 7-STAGE "DO YOU LOVE ME?" ESCALATION
+  // =========================================================
+  let noCount = 0;
+  const noBtn = document.getElementById("no-btn");
+  const yesBtn = document.getElementById("yes-btn");
+  const loveQuestion = document.getElementById("love-question");
+  const loveSubtext = document.getElementById("love-subtext");
+  const sadAudio = document.getElementById("sad-audio");
+  const doodleBox = document.getElementById("doodle-cat-box");
+
+  const NO_PHRASES = [
+    "Are you sure?",
+    "Think again Kotiya",
+    "My heart is cracking",
+    "Error 404: 'No' not supported for 4'10\" cuties",
+    "Okay I'm calling the cat police",
+    "Last chance before I flood the screen 😭"
+  ];
+
+  function updateDoodleCryStage(stage) {
+    const browL = document.getElementById("brow-left");
+    const browR = document.getElementById("brow-right");
+    const glintL = document.getElementById("glint-left");
+    const glintR = document.getElementById("glint-right");
+    const tearDrop = document.getElementById("tear-drop");
+    const streamL = document.getElementById("tear-stream-left");
+    const streamR = document.getElementById("tear-stream-right");
+    const puddle = document.getElementById("tear-puddle");
+    const mouth = document.getElementById("cat-mouth");
+    const heart = document.getElementById("cracked-heart");
+
+    if (stage >= 1) {
+      browL.setAttribute("opacity", "1");
+      browR.setAttribute("opacity", "1");
+      mouth.setAttribute("d", "M102 108 Q110 101 118 108");
+    }
+    if (stage >= 2) {
+      glintL.setAttribute("opacity", "1");
+      glintR.setAttribute("opacity", "1");
+      tearDrop.setAttribute("r", "4.5");
+    }
+    if (stage >= 3) {
+      heart.setAttribute("opacity", "1");
+      streamL.setAttribute("stroke-width", "4");
+    }
+    if (stage >= 4) {
+      streamR.setAttribute("stroke-width", "4");
+      mouth.setAttribute("d", "M100 110 Q105 103 110 108 Q115 103 120 110");
+    }
+    if (stage >= 5) {
+      streamL.setAttribute("stroke-width", "7");
+      streamR.setAttribute("stroke-width", "7");
+      puddle.setAttribute("rx", "48");
+      puddle.setAttribute("ry", "9");
+      doodleBox.classList.add("cat-cry-shake");
+    }
+    if (stage >= 6) {
+      streamL.setAttribute("stroke-width", "10");
+      streamR.setAttribute("stroke-width", "10");
+      puddle.setAttribute("rx", "72");
+      puddle.setAttribute("ry", "13");
+    }
+  }
+
+  noBtn.addEventListener("click", () => {
+    noCount++;
+
+    sadAudio.currentTime = 0;
+    sadAudio.play().catch(() => {});
+
+    updateDoodleCryStage(noCount);
+
+    if (noCount < 7) {
+      noBtn.textContent = NO_PHRASES[noCount - 1];
+      loveQuestion.textContent = noCount >= 4 ? "Why are you doing this to me?! 😭" : "Do you love me? 🥺";
+      loveSubtext.textContent = `Wrong button pressed (${noCount}/7)...`;
+
+      const scale = 1 + noCount * 0.28;
+      const padV = 13 + noCount * 5;
+      const padH = 26 + noCount * 10;
+      yesBtn.style.padding = `${padV}px ${padH}px`;
+      yesBtn.style.fontSize = `${17 + noCount * 3}px`;
+      yesBtn.style.transform = `scale(${Math.min(scale, 1.45)})`;
+    } else {
+      yesBtn.classList.add("fullscreen-takeover");
+      yesBtn.textContent = "YES I LOVE YOU! 💖";
+      noBtn.classList.add("hidden");
+    }
+  });
+
+  // =========================================================
+  // YES CLICKED -> HAPPY CAT VIDEO + HEART/FLOWER BURST
+  // =========================================================
+  const happyVideo = document.getElementById("happy-cat-video");
+
+  yesBtn.addEventListener("click", () => {
+    sadAudio.pause();
+    sadAudio.currentTime = 0;
+
+    for (let i = 0; i < 36; i++) {
+      setTimeout(() => {
+        spawnPetParticles(
+          Math.random() * window.innerWidth,
+          Math.random() * window.innerHeight,
+          ["💖", "🌼", "🌸", "💛", "✨"]
+        );
+      }, i * 35);
+    }
+
+    document.getElementById("page-love-check").classList.add("hidden");
+    document.getElementById("page-happy").classList.remove("hidden");
+
+    happyVideo.currentTime = 0;
+    happyVideo.play().catch(() => {});
+  });
+
+  // =========================================================
+  // PAGE 5: 3D PEONY-ROSE TYPOGRAPHY FLOWER + RECEIPT
+  // =========================================================
+  const loveAudio = document.getElementById("love-audio");
+  const toggleMusicBtn = document.getElementById("toggle-music-btn");
+  let flowerApp = null;
+
+  document.getElementById("open-surprise-btn").addEventListener("click", () => {
+    happyVideo.pause();
+    document.getElementById("page-happy").classList.add("hidden");
+    document.getElementById("page-finale").classList.remove("hidden");
+
+    const receiptField = document.getElementById("no-attempts-display");
+    if (noCount === 0) {
+      receiptField.innerHTML = `<strong class="instant-yes">0 times — Said YES at once! 💖</strong>`;
+    } else {
+      receiptField.innerHTML = `<del class="struck-no">${noCount} ${noCount === 1 ? "time" : "times"}</del><strong class="instant-yes">Said YES at once! 💖</strong>`;
+    }
+
+    loveAudio.currentTime = 0;
+    loveAudio.play().catch(() => {});
+
+    if (!flowerApp) {
+      flowerApp = initThreePeonyRose();
+    } else {
+      flowerApp.rebloom();
+    }
+  });
+
+  toggleMusicBtn.addEventListener("click", () => {
+    if (loveAudio.paused) {
+      loveAudio.play();
+      toggleMusicBtn.textContent = "🔊 Music Playing";
+    } else {
+      loveAudio.pause();
+      toggleMusicBtn.textContent = "🔇 Music Paused";
+    }
+  });
+
+  document.getElementById("rebloom-btn").addEventListener("click", () => {
+    if (flowerApp) flowerApp.rebloom();
+  });
+
+  document.getElementById("replay-all-btn").addEventListener("click", () => {
+    location.reload();
+  });
+
+  // =========================================================
+  // THREE.JS 3D TYPOGRAPHY PEONY-ROSE (PORTED FROM SOURCE PDF)
+  // =========================================================
+  function initThreePeonyRose() {
+    const container = document.getElementById("three-flower-container");
+    const width = container.clientWidth || 360;
+    const height = container.clientHeight || 360;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#070306");
+    scene.fog = new THREE.FogExp2("#070306", 0.032);
+
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
+    camera.position.set(0, 4.4, 9.2);
+    camera.lookAt(0, 3.2, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.innerHTML = "";
+    container.appendChild(renderer.domElement);
+
+    // 1. Build Sentence Texture Atlas across world languages
+    const PHRASES = [
+      "I Love You", "মই তোমাক ভাল পাওঁ", "আমি তোমাকে ভালোবাসি", "मैं तुमसे प्यार करता हूँ",
+      "사랑해", "愛してる", "Je t'aime", "Te amo", "Ti amo", "Ich liebe dich",
+      "أحبك", "Я тебя люблю", "我爱你", "Σ' αγαπώ", "Seni seviyorum",
+      "Ik hou van jou", "Eu te amo", "Nakupenda", "Mahal kita", "Anh yêu em",
+      "ฉันรักคุณ", "Te iubesc", "Kocham cię", "Jeg elsker dig", "Miluji tě",
+      "अहं त्वयि स्निह्यामि", "मी तुझ्यावर प्रेम करतो", "म तिमीलाई माया गर्छु", "Aloha au ia 'oe"
+    ];
+
+    const cols = 4;
+    const rows = Math.ceil(PHRASES.length / cols);
+    const cellW = 512;
+    const cellH = 96;
+    const atlasCanvas = document.createElement("canvas");
+    atlasCanvas.width = cols * cellW;
+    atlasCanvas.height = rows * cellH;
+    const actx = atlasCanvas.getContext("2d");
+
+    actx.fillStyle = "#FFFFFF";
+    actx.textAlign = "center";
+    actx.textBaseline = "middle";
+
+    PHRASES.forEach((text, i) => {
+      const c = i % cols;
+      const r = Math.floor(i / cols);
+      actx.font = "700 44px 'Segoe UI', 'Nirmala UI', 'Noto Sans', sans-serif";
+      actx.fillText(text, c * cellW + cellW / 2, r * cellH + cellH / 2);
+    });
+
+    const atlasTex = new THREE.CanvasTexture(atlasCanvas);
+    atlasTex.minFilter = THREE.LinearMipmapLinearFilter;
+    atlasTex.magFilter = THREE.LinearFilter;
+    atlasTex.generateMipmaps = true;
+
+    // 2. Build 3D Typography Geometry (Stem + 3 Leaves + 5 Sepals + 72 Golden-Angle Petals + Spiral Center)
+    const flowerGroup = new THREE.Group();
+    scene.add(flowerGroup);
+
+    // Glossy dark mirror floor
+    const floorGeo = new THREE.CircleGeometry(14, 48);
+    const floorMat = new THREE.MeshBasicMaterial({ color: "#140911", transparent: true, opacity: 0.85 });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = 0;
+    scene.add(floor);
+
+    // Collect word placements
+    const instances = [];
+    const goldenAngle = 137.50776 * (Math.PI / 180);
+
+    // S-Curved Stem (t from 0 to 1)
+    const stemCurve = new THREE.CubicBezierCurve3(
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0.45, 1.4, -0.25),
+      new THREE.Vector3(-0.35, 2.7, 0.25),
+      new THREE.Vector3(0.03, 3.8, 0.08)
+    );
+    const headBase = stemCurve.getPoint(1);
+
+    for (let s = 0; s < 6; s++) {
+      const a0 = (s / 6) * Math.PI * 2;
+      for (let i = 0; i < 42; i++) {
+        const t = i / 42;
+        const pt = stemCurve.getPoint(t);
+        const r = 0.065 + (1 - t) * 0.035;
+        const ang = a0 + t * Math.PI * 3;
+        const pos = new THREE.Vector3(
+          pt.x + Math.cos(ang) * r,
+          pt.y,
+          pt.z + Math.sin(ang) * r
+        );
+        const col = new THREE.Color().setHSL(0.39, 0.65, 0.22 + t * 0.22);
+        instances.push({ pos, scale: 0.24, rotY: ang + Math.PI / 2, rotX: 0, rotZ: Math.PI / 2, color: col, delay: t * 0.35 });
+      }
+    }
+
+    // 3 Serrated Typography Leaves along the stem
+    const leafSpecs = [
+      { t: 0.28, az: 2.8, len: 1.45, wid: 0.44 },
+      { t: 0.48, az: 0.4, len: 1.30, wid: 0.40 },
+      { t: 0.66, az: 1.9, len: 1.05, wid: 0.34 }
+    ];
+
+    leafSpecs.forEach((lf, li) => {
+      const base = stemCurve.getPoint(lf.t);
+      const dir = new THREE.Vector3(Math.cos(lf.az), 0, Math.sin(lf.az));
+      const side = new THREE.Vector3(-dir.z, 0, dir.x);
+
+      for (let uStep = 1; uStep <= 14; uStep++) {
+        const u = uStep / 15;
+        const wEnv = Math.sin(u * Math.PI) * lf.wid;
+        const droop = -Math.pow(u, 1.5) * 0.38 + Math.sin(u * Math.PI) * 0.24;
+        for (let vStep = -3; vStep <= 3; vStep++) {
+          const v = vStep / 3;
+          const p = base.clone()
+            .addScaledVector(dir, u * lf.len)
+            .addScaledVector(side, v * wEnv);
+          p.y += droop + Math.abs(v) * 0.06;
+          const col = new THREE.Color().setHSL(0.39, 0.68, 0.28 + Math.abs(v) * 0.22);
+          instances.push({
+            pos: p,
+            scale: 0.22,
+            rotY: -lf.az + Math.PI / 2,
+            rotX: 0.35,
+            rotZ: v * 0.25,
+            color: col,
+            delay: 0.25 + li * 0.1 + u * 0.2
+          });
+        }
+      }
+    });
+
+    // 72 Golden-Angle Rose/Peony Petals
+    const NP = 72;
+    const petalPalette = [
+      new THREE.Color("#7c0f38"),
+      new THREE.Color("#bf1f5c"),
+      new THREE.Color("#e4517f"),
+      new THREE.Color("#f594b1"),
+      new THREE.Color("#fcd6df")
+    ];
+
+    for (let i = 0; i < NP; i++) {
+      const k = i / (NP - 1); // 0 = innermost bud, 1 = outermost petal
+      const theta = i * goldenAngle;
+      const r0 = 0.14 + 0.22 * k;
+      const L = 0.42 + 1.45 * Math.pow(k, 0.78);
+      const W = 0.28 + 0.78 * Math.pow(k, 0.65);
+      const openAngle = 0.14 + 1.28 * Math.pow(k, 1.15);
+
+      const radial = new THREE.Vector3(Math.cos(theta), 0, Math.sin(theta));
+      const tangent = new THREE.Vector3(-Math.sin(theta), 0, Math.cos(theta));
+
+      const uRows = 6 + Math.round(k * 5);
+      const vCols = 3 + Math.round(k * 4);
+
+      for (let ur = 1; ur <= uRows; ur++) {
+        const u = ur / (uRows + 0.5);
+        const shapeW = Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(2 * Math.pow(u, 1.25) - 1), 2.3)));
+
+        for (let vc = -vCols; vc <= vCols; vc++) {
+          const v = vc / (vCols + 0.3);
+          const distOut = r0 + Math.sin(u * openAngle) * L;
+          const heightUp = Math.cos(u * openAngle) * L + (1 - k) * 0.12;
+          const cup = (1 - k * 0.45) * 0.22 * (1 - v * v) * u;
+
+          const p = headBase.clone()
+            .addScaledVector(radial, distOut - cup)
+            .addScaledVector(tangent, v * W * shapeW);
+          p.y += heightUp;
+
+          const cIdx = Math.min(petalPalette.length - 1, Math.floor((u * 0.65 + k * 0.35) * petalPalette.length));
+          const col = petalPalette[cIdx].clone();
+          if (u > 0.82 || Math.abs(v) > 0.78) col.lerp(new THREE.Color("#ffe4ee"), 0.45);
+
+          instances.push({
+            pos: p,
+            scale: 0.20 + k * 0.08,
+            rotY: -theta + Math.PI / 2,
+            rotX: openAngle * 0.55,
+            rotZ: -v * 0.35,
+            color: col,
+            delay: 0.35 + (1 - k) * 0.45 + u * 0.15
+          });
+        }
+      }
+    }
+
+    // Golden-Champagne Spiral Stamen Center
+    for (let i = 0; i < 65; i++) {
+      const t = i / 65;
+      const r = 0.03 + Math.sqrt(t) * 0.22;
+      const ang = i * goldenAngle;
+      const p = headBase.clone().add(new THREE.Vector3(Math.cos(ang) * r, 0.18 + (1 - t) * 0.12, Math.sin(ang) * r));
+      const col = new THREE.Color().setHSL(0.11, 0.85, 0.72 + (1 - t) * 0.18);
+      instances.push({
+        pos: p,
+        scale: 0.15,
+        rotY: -ang,
+        rotX: 0.2,
+        rotZ: 0,
+        color: col,
+        delay: 0.75 + t * 0.2
+      });
+    }
+
+    // Build InstancedMesh for smooth 60fps mobile rendering
+    const planeGeo = new THREE.PlaneGeometry(1.35, 0.26);
+    const uvAttr = planeGeo.attributes.uv;
+    // We'll use a custom shader material so each instance picks its own language tile & neon-pink arrival glow
+    const count = instances.length;
+    const instGeo = new THREE.InstancedBufferGeometry();
+    instGeo.index = planeGeo.index;
+    instGeo.attributes.position = planeGeo.attributes.position;
+    instGeo.attributes.uv = uvAttr;
+
+    const iTarget = new Float32Array(count * 3);
+    const iStart = new Float32Array(count * 3);
+    const iRot = new Float32Array(count * 3);
+    const iScale = new Float32Array(count);
+    const iColor = new Float32Array(count * 3);
+    const iTile = new Float32Array(count * 2);
+    const iDelay = new Float32Array(count);
+
+    instances.forEach((item, idx) => {
+      iTarget.set([item.pos.x, item.pos.y, item.pos.z], idx * 3);
+      const scatterAng = Math.random() * Math.PI * 2;
+      const scatterRad = 3.5 + Math.random() * 4.5;
+      iStart.set([
+        item.pos.x + Math.cos(scatterAng) * scatterRad,
+        0.4 + Math.random() * 6.5,
+        item.pos.z + Math.sin(scatterAng) * scatterRad
+      ], idx * 3);
+      iRot.set([item.rotX, item.rotY, item.rotZ], idx * 3);
+      iScale[idx] = item.scale;
+      iColor.set([item.color.r, item.color.g, item.color.b], idx * 3);
+
+      const phraseIdx = idx % PHRASES.length;
+      iTile.set([phraseIdx % cols, Math.floor(phraseIdx / cols)], idx * 2);
+      iDelay[idx] = item.delay;
+    });
+
+    instGeo.setAttribute("iTarget", new THREE.InstancedBufferAttribute(iTarget, 3));
+    instGeo.setAttribute("iStart", new THREE.InstancedBufferAttribute(iStart, 3));
+    instGeo.setAttribute("iRot", new THREE.InstancedBufferAttribute(iRot, 3));
+    instGeo.setAttribute("iScale", new THREE.InstancedBufferAttribute(iScale, 1));
+    instGeo.setAttribute("iColor", new THREE.InstancedBufferAttribute(iColor, 3));
+    instGeo.setAttribute("iTile", new THREE.InstancedBufferAttribute(iTile, 2));
+    instGeo.setAttribute("iDelay", new THREE.InstancedBufferAttribute(iDelay, 1));
+
+    const uniforms = {
+      uProgress: { value: 0 },
+      uTime: { value: 0 },
+      uMap: { value: atlasTex },
+      uGrid: { value: new THREE.Vector2(cols, rows) }
+    };
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      vertexShader: `
+        attribute vec3 iTarget;
+        attribute vec3 iStart;
+        attribute vec3 iRot;
+        attribute float iScale;
+        attribute vec3 iColor;
+        attribute vec2 iTile;
+        attribute float iDelay;
+
+        uniform float uProgress;
+        uniform float uTime;
+        uniform vec2 uGrid;
+
+        varying vec2 vUv;
+        varying vec3 vCol;
+        varying float vGlow;
+
+        mat3 rotEuler(vec3 r) {
+          float cx = cos(r.x), sx = sin(r.x);
+          float cy = cos(r.y), sy = sin(r.y);
+          float cz = cos(r.z), sz = sin(r.z);
+          mat3 rx = mat3(1.0,0.0,0.0, 0.0,cx,-sx, 0.0,sx,cx);
+          mat3 ry = mat3(cy,0.0,sy, 0.0,1.0,0.0, -sy,0.0,cy);
+          mat3 rz = mat3(cz,-sz,0.0, sz,cz,0.0, 0.0,0.0,1.0);
+          return ry * rx * rz;
+        }
+
+        void main() {
+          float local = clamp((uProgress * 1.35 - iDelay * 0.75) / 0.45, 0.0, 1.0);
+          float ease = 1.0 - pow(1.0 - local, 3.0);
+
+          vec3 worldCenter = mix(iStart, iTarget, ease);
+          // Gentle breeze sway once landed
+          float sway = smoothstep(0.6, 1.0, local) * (worldCenter.y / 4.5);
+          worldCenter.x += sin(uTime * 1.1 + worldCenter.y) * 0.05 * sway;
+
+          vec3 localPos = rotEuler(iRot) * (position * iScale * mix(0.4, 1.0, ease));
+          gl_Position = projectionMatrix * viewMatrix * vec4(worldCenter + localPos, 1.0);
+
+          vec2 tileSize = 1.0 / uGrid;
+          // Flip Y row index for CanvasTexture
+          vec2 rowCol = vec2(iTile.x, (uGrid.y - 1.0) - iTile.y);
+          vUv = (rowCol + uv) * tileSize;
+          vCol = iColor;
+          vGlow = (1.0 - ease) * smoothstep(0.0, 0.25, local);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        varying vec2 vUv;
+        varying vec3 vCol;
+        varying float vGlow;
+
+        void main() {
+          float alpha = texture2D(uMap, vUv).a;
+          if (alpha < 0.08) discard;
+          vec3 neonPink = vec3(1.0, 0.35, 0.72);
+          vec3 finalCol = mix(vCol * 1.25, neonPink * 1.5, vGlow * 0.85);
+          gl_FragColor = vec4(finalCol, alpha * 0.95);
+        }
+      `
+    });
+
+    const mesh = new THREE.Mesh(instGeo, mat);
+    mesh.frustumCulled = false;
+    flowerGroup.add(mesh);
+
+    // Warm floating dust motes around the bloom
+    const dustCount = 180;
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.6 + Math.random() * 4.5;
+      dustPos.set([Math.cos(a) * r, 0.3 + Math.random() * 6.0, Math.sin(a) * r], i * 3);
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+    const dustMat = new THREE.PointsMaterial({ color: "#ffd1e3", size: 0.045, transparent: true, opacity: 0.65 });
+    const dustPoints = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustPoints);
+
+    // Drag-to-orbit camera controls
+    let isDragging = false;
+    let prevX = 0;
+    let prevY = 0;
+    let camYaw = 0;
+    let camPitch = 0.22;
+    let camDist = 8.4;
+
+    container.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { isDragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      camYaw -= (e.clientX - prevX) * 0.008;
+      camPitch = Math.max(-0.15, Math.min(0.85, camPitch + (e.clientY - prevY) * 0.006));
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    let startTime = performance.now();
+
+    function animate(now) {
+      const elapsed = (now - startTime) / 1000;
+      uniforms.uTime.value = elapsed;
+      uniforms.uProgress.value = Math.min(1, elapsed / 7.5); // 7.5s smooth bloom assembly
+
+      if (!isDragging) {
+        camYaw += 0.004;
+      }
+
+      const targetY = 3.1;
+      camera.position.x = Math.sin(camYaw) * Math.cos(camPitch) * camDist;
+      camera.position.z = Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+      camera.position.y = Math.max(0.6, targetY + Math.sin(camPitch) * camDist);
+      camera.lookAt(0, targetY, 0);
+
+      dustPoints.rotation.y = elapsed * 0.06;
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+
+    return {
+      rebloom() {
+        startTime = performance.now();
+        uniforms.uProgress.value = 0;
+      }
+    };
+  }
+});
