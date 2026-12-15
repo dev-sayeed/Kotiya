@@ -1,0 +1,557 @@
+:root {
+  --pink-bg: #FFF5F8;
+  --pink-soft: #FFE4EE;
+  --pink-mid: #F9A8D4;
+  --pink-hot: #EC4899;
+  --pink-deep: #BE185D;
+  --text-dark: #4A1D34;
+  --text-muted: #834766;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top left, #FFE8F0 0%, #FFF9FB 48%, #FFEAF2 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 16px;
+}
+
+/* =========================================================
+   WATERCOLOR TULIP & SPARKLE BACKGROUND
+   ========================================================= */
+.tulip-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.corner-tulips {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+}
+
+.top-right { top: -12px; right: -12px; }
+.bottom-left { bottom: -12px; left: -12px; }
+
+.sparkle {
+  position: absolute;
+  color: #FFFFFF;
+  text-shadow: 0 0 8px rgba(244, 114, 182, 0.65);
+  font-size: 18px;
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.s1 { top: 14%; left: 18%; animation-delay: 0s; }
+.s2 { top: 28%; right: 22%; animation-delay: 0.7s; font-size: 14px; }
+.s3 { bottom: 26%; right: 16%; animation-delay: 1.4s; }
+.s4 { bottom: 18%; left: 26%; animation-delay: 2.1s; font-size: 15px; }
+.s5 { top: 52%; left: 10%; animation-delay: 1.1s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+/* Floating Yellow Flower & Heart Pet Particles */
+.pet-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.floating-petal {
+  position: fixed;
+  font-size: 24px;
+  animation: floatUpFade 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUpFade {
+  0%   { opacity: 1; transform: translateY(0) scale(0.7) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-110px) scale(1.3) rotate(35deg); }
+}
+
+/* =========================================================
+   CARD & SCREEN LAYOUT
+   ========================================================= */
+.app-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 430px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 2.5px solid #FBCFE8;
+  border-bottom-width: 6px;
+  border-radius: 28px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(236, 72, 153, 0.14);
+  animation: cardPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.92) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.badge-pill {
+  display: inline-block;
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+/* Cat Stage & Interactive Petting */
+.cat-stage {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.cat-photo {
+  width: 155px;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 3px solid #FBCFE8;
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.cat-photo:active, .doodle-stage:active {
+  transform: scale(0.92);
+}
+
+.small-cat {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 12px;
+}
+
+.pet-hint {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pink-hot);
+  margin-top: 4px;
+}
+
+/* Form & Height Slider */
+.form-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #F9A8D4;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  background: #FFF9FB;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--pink-hot);
+  background: #FFFFFF;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.height-badge {
+  background: var(--pink-hot);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--pink-hot);
+  cursor: pointer;
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.roast-text {
+  margin-top: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #BE123C;
+  background: #FFE4E6;
+  padding: 8px 10px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+.shake {
+  animation: shakeAnim 0.35s ease;
+}
+
+@keyframes shakeAnim {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+/* Buttons */
+.btn-pink {
+  width: 100%;
+  background: linear-gradient(135deg, #F472B6, #EC4899);
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid #BE185D;
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.btn-pink:active {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+}
+
+.glow-btn {
+  animation: pulseGlow 1.6s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55); }
+  50% { box-shadow: 0 0 0 12px rgba(236, 72, 153, 0); }
+}
+
+/* =========================================================
+   SMOL HUMAN SCANNER SCREEN
+   ========================================================= */
+.scan-bar-track {
+  width: 100%;
+  height: 12px;
+  background: var(--pink-soft);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.scan-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #F472B6, #EC4899);
+  transition: width 0.5s ease;
+}
+
+.scan-logs {
+  text-align: left;
+  background: #FFF9FB;
+  border: 1.5px dashed #F9A8D4;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scan-line.done {
+  color: #059669;
+}
+
+/* =========================================================
+   PAGE 2: 7-STAGE ESCALATING YES/NO ARENA
+   ========================================================= */
+.doodle-stage {
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.cat-cry-shake {
+  animation: cryTremble 0.25s infinite;
+}
+
+@keyframes cryTremble {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-2px) rotate(-1deg); }
+  75% { transform: translateX(2px) rotate(1deg); }
+}
+
+.choice-arena {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #F472B6, #EC4899);
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 4px solid #BE185D;
+  border-radius: 16px;
+  padding: 13px 26px;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+}
+
+/* Fullscreen Takeover on 7th "No" Tap */
+.btn-yes.fullscreen-takeover {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: none;
+  font-size: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.btn-no {
+  background: #FFF1F5;
+  color: var(--text-muted);
+  border: 2px solid #FBCFE8;
+  border-radius: 14px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* =========================================================
+   PAGE 3: HAPPY CAT VIDEO
+   ========================================================= */
+.video-frame {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #F9A8D4;
+  margin-bottom: 18px;
+  background: #000000;
+}
+
+.video-frame video {
+  width: 100%;
+  display: block;
+  max-height: 290px;
+  object-fit: cover;
+}
+
+/* =========================================================
+   PAGE 4: 3D BLOOMING FLOWER + KOTIYA RECEIPT
+   ========================================================= */
+.finale-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flower-card {
+  background: radial-gradient(circle at center, #2A0B1E 0%, #12040D 100%);
+  border: 3px solid #F9A8D4;
+  border-radius: 26px;
+  padding: 14px;
+  color: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(190, 24, 93, 0.25);
+}
+
+.flower-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+
+.hud-title {
+  font-weight: 800;
+  color: #FBCFE8;
+}
+
+.hud-counter {
+  color: #F9A8D4;
+  font-weight: 700;
+}
+
+#love-flower-canvas {
+  width: 100%;
+  height: 310px;
+  display: block;
+  border-radius: 16px;
+}
+
+.poetic-quote {
+  font-size: 12.5px;
+  font-style: italic;
+  color: #FCE7F3;
+  margin: 8px 4px 12px;
+  line-height: 1.45;
+}
+
+.audio-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-mini {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(251, 207, 232, 0.4);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Official Kotiya Verification Receipt */
+.receipt-card {
+  background: #FFFFFF;
+  border: 2px dashed #F472B6;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.12);
+  font-size: 13px;
+}
+
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  font-size: 11.5px;
+  color: var(--pink-deep);
+  border-bottom: 1.5px dashed #FBCFE8;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.receipt-stamp {
+  background: #DCFCE7;
+  color: #15803D;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  gap: 8px;
+}
+
+.receipt-row span:first-child {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.struck-no {
+  color: #9CA3AF;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #E11D48;
+  margin-right: 6px;
+}
+
+.instant-yes {
+  color: var(--pink-deep);
+  font-weight: 900;
+}
+
+.receipt-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1.5px dashed #FBCFE8;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
