@@ -191,12 +191,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const sadAudio = document.getElementById("sad-audio");
   const doodleBox = document.getElementById("doodle-cat-box");
 
-  const NO_PHRASES = [
-    "Are you sure?",
-    "Think again Kotiya",
-    "My heart is cracking",
+  const NO_LINES = [
+    "Are you sure? 🥺",
+    "Think again Kotiya...",
+    "My heart is cracking 💔",
     "Error 404: 'No' not supported for 4'10\" cuties",
-    "Okay I'm calling the cat police",
+    "Okay I'm calling the cat police 🚨",
     "Last chance before I flood the screen 😭"
   ];
 
@@ -254,16 +254,19 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDoodleCryStage(noCount);
 
     if (noCount < 7) {
-      noBtn.textContent = NO_PHRASES[noCount - 1];
+      // Keep "No" button label intact and show the line above the options
+      noBtn.textContent = "No";
       loveQuestion.textContent = noCount >= 4 ? "Why are you doing this to me?! 😭" : "Do you love me? 🥺";
-      loveSubtext.textContent = `Wrong button pressed (${noCount}/7)...`;
+      loveSubtext.textContent = NO_LINES[noCount - 1];
+      loveSubtext.style.color = "#B85A7C";
+      loveSubtext.style.fontWeight = "800";
 
-      const scale = 1 + noCount * 0.28;
-      const padV = 13 + noCount * 5;
-      const padH = 26 + noCount * 10;
+      const scale = 1 + noCount * 0.25;
+      const padV = 13 + noCount * 4;
+      const padH = 26 + noCount * 8;
       yesBtn.style.padding = `${padV}px ${padH}px`;
-      yesBtn.style.fontSize = `${17 + noCount * 3}px`;
-      yesBtn.style.transform = `scale(${Math.min(scale, 1.45)})`;
+      yesBtn.style.fontSize = `${17 + noCount * 2.5}px`;
+      yesBtn.style.transform = `scale(${Math.min(scale, 1.38)})`;
     } else {
       yesBtn.classList.add("fullscreen-takeover");
       yesBtn.textContent = "YES I LOVE YOU! 💖";
@@ -298,7 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================
-  // PAGE 5: EXACT PDF PEONY-ROSE (117 LANGUAGES + GLSL + MIRROR)
+  // PAGE 5: 100% BLOOM 3D PEONY-ROSE MADE ONLY OF "I Love You"
   // =========================================================
   const loveAudio = document.getElementById("love-audio");
   const toggleMusicBtn = document.getElementById("toggle-music-btn");
@@ -343,171 +346,43 @@ document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("three-flower-container");
     container.innerHTML = "";
 
+    // Only "I Love You" used across the entire flower
     const LANGUAGES = [
-      { lang: "English", text: "I Love You" },
-      { lang: "Hindi", text: "मैं तुमसे प्यार करता हूँ" },
-      { lang: "Assamese", text: "মই তোমাক ভাল পাওঁ" },
-      { lang: "Bengali", text: "আমি তোমাকে ভালোবাসি" },
-      { lang: "French", text: "Je t'aime" },
-      { lang: "Spanish", text: "Te amo" },
-      { lang: "Portuguese", text: "Eu te amo" },
-      { lang: "Italian", text: "Ti amo" },
-      { lang: "German", text: "Ich liebe dich" },
-      { lang: "Japanese", text: "愛してる" },
-      { lang: "Korean", text: "사랑해" },
-      { lang: "Chinese", text: "我爱你" },
-      { lang: "Arabic", text: "أحبك", rtl: true },
-      { lang: "Russian", text: "Я тебя люблю" },
-      { lang: "Turkish", text: "Seni seviyorum" },
-      { lang: "Thai", text: "ฉันรักคุณ" },
-      { lang: "Greek", text: "Σ' αγαπώ" },
-      { lang: "Dutch", text: "Ik hou van jou" },
-      { lang: "Indonesian", text: "Aku cinta kamu" },
-      { lang: "Marathi", text: "मी तुझ्यावर प्रेम करतो" },
-      { lang: "Nepali", text: "म तिमीलाई माया गर्छु" },
-      { lang: "Tamil", text: "நான் உன்னை காதலிக்கிறேன்" },
-      { lang: "Telugu", text: "నేను నిన్ను ప్రేమిస్తున్నాను" },
-      { lang: "Gujarati", text: "હું તને પ્રેમ કરું છું" },
-      { lang: "Kannada", text: "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ" },
-      { lang: "Malayalam", text: "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു" },
-      { lang: "Punjabi", text: "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ" },
-      { lang: "Urdu", text: "میں تم سے محبت کرتا ہوں", rtl: true },
-      { lang: "Persian", text: "دوستت دارم", rtl: true },
-      { lang: "Hebrew", text: "אני אוהב אותך", rtl: true },
-      { lang: "Ukrainian", text: "Я тебе кохаю" },
-      { lang: "Kazakh", text: "Мен сені сүйемін" },
-      { lang: "Mongolian", text: "Би чамд хайртай" },
-      { lang: "Vietnamese", text: "Anh yêu em" },
-      { lang: "Filipino", text: "Mahal kita" },
-      { lang: "Malay", text: "Saya cintakan awak" },
-      { lang: "Swahili", text: "Nakupenda" },
-      { lang: "Zulu", text: "Ngiyakuthanda" },
-      { lang: "Polish", text: "Kocham cię" },
-      { lang: "Czech", text: "Miluji tě" },
-      { lang: "Hungarian", text: "Szeretlek" },
-      { lang: "Romanian", text: "Te iubesc" },
-      { lang: "Swedish", text: "Jag älskar dig" },
-      { lang: "Norwegian", text: "Jeg elsker deg" },
-      { lang: "Danish", text: "Jeg elsker dig" },
-      { lang: "Finnish", text: "Minä rakastan sinua" },
-      { lang: "Icelandic", text: "Ég elska þig" },
-      { lang: "Irish", text: "Tá grá agam duit" },
-      { lang: "Welsh", text: "Rwy'n dy garu di" },
-      { lang: "Catalan", text: "T'estimo" },
-      { lang: "Hawaiian", text: "Aloha au iā 'oe" },
-      { lang: "Maori", text: "Kei te aroha au ki a koe" },
-      { lang: "Esperanto", text: "Mi amas vin" },
-      { lang: "Sanskrit", text: "अहं त्वयि स्निह्यामि" },
-      { lang: "Korean Formal", text: "사랑합니다" },
-      { lang: "Lao", text: "ຂ້ອຍຮັກເຈົ້າ" },
-      { lang: "Afrikaans", text: "Ek het jou lief" },
-      { lang: "Albanian", text: "Të dua" },
-      { lang: "Basque", text: "Maite zaitut" },
-      { lang: "Belarusian", text: "Я цябе кахаю" },
-      { lang: "Bulgarian", text: "Обичам те" },
-      { lang: "Croatian", text: "Volim te" },
-      { lang: "Serbian", text: "Волим те" },
-      { lang: "Macedonian", text: "Те сакам" },
-      { lang: "Slovak", text: "Ľúbim ťa" },
-      { lang: "Slovenian", text: "Ljubim te" },
-      { lang: "Estonian", text: "Ma armastan sind" },
-      { lang: "Latvian", text: "Es tevi mīlu" },
-      { lang: "Lithuanian", text: "Aš tave myliu" },
-      { lang: "Galician", text: "Quérote" },
-      { lang: "Luxembourgish", text: "Ech hunn dech gär" },
-      { lang: "Maltese", text: "Inħobbok" },
-      { lang: "Scottish Gaelic", text: "Tha gaol agam ort" },
-      { lang: "Faroese", text: "Eg elski teg" },
-      { lang: "Breton", text: "Da garout a ran" },
-      { lang: "Corsican", text: "Ti tengu caru" },
-      { lang: "Occitan", text: "T'aimi" },
-      { lang: "West Frisian", text: "Ik hâld fan dy" },
-      { lang: "Yoruba", text: "Mo nífẹ̀ẹ́ rẹ" },
-      { lang: "Igbo", text: "A hụrụ m gị n'anya" },
-      { lang: "Hausa", text: "Ina son ka" },
-      { lang: "Somali", text: "Waan ku jeclahay" },
-      { lang: "Xhosa", text: "Ndiyakuthanda" },
-      { lang: "Malagasy", text: "Tiako ianao" },
-      { lang: "Kinyarwanda", text: "Ndagukunda" },
-      { lang: "Tswana", text: "Ke a go rata" },
-      { lang: "Shona", text: "Ndinokuda" },
-      { lang: "Chichewa", text: "Ndimakukonda" },
-      { lang: "Lingala", text: "Nalingi yo" },
-      { lang: "Wolof", text: "Dama la nob" },
-      { lang: "Oromo", text: "Sin jaalladha" },
-      { lang: "Azerbaijani", text: "Səni sevirəm" },
-      { lang: "Uzbek", text: "Men seni sevaman" },
-      { lang: "Turkmen", text: "Men seni söýýärin" },
-      { lang: "Kyrgyz", text: "Мен сени сүйөм" },
-      { lang: "Tatar", text: "Мин сине яратам" },
-      { lang: "Tajik", text: "Ман туро дӯст медорам" },
-      { lang: "Kurdish", text: "Ez ji te hez dikim" },
-      { lang: "Javanese", text: "Aku tresna marang kowe" },
-      { lang: "Sundanese", text: "Abdi bogoh ka anjeun" },
-      { lang: "Cebuano", text: "Gihigugma tika" },
-      { lang: "Samoan", text: "Ou te alofa ia te oe" },
-      { lang: "Tongan", text: "Oku ou ofa atu" },
-      { lang: "Fijian", text: "Au domoni iko" },
-      { lang: "Haitian Creole", text: "Mwen renmen ou" },
-      { lang: "Quechua", text: "Munakuyki" },
-      { lang: "Guarani", text: "Rohayhu" }
+      { lang: "English", text: "I Love You" }
     ];
 
     // ---------------------------------------------------------
-    // 1. textAtlas.js: Shelf-pack every phrase into 4096px atlas
+    // 1. High-Contrast Texture Atlas for "I Love You"
     // ---------------------------------------------------------
-    const CELL = 76;
-    const PAD = 14;
-    const ATLAS_W = 4096;
+    const CELL = 128;
+    const PAD = 16;
+    const ATLAS_W = 1024;
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
-    const FALLBACK_FONT = '"Nirmala UI", "Noto Sans", "Segoe UI", "Yu Gothic", "Malgun Gothic", "Microsoft YaHei", serif';
+    const FONT_STACK = '600 76px "Cormorant Garamond", "Georgia", "Times New Roman", serif';
 
-    const measured = LANGUAGES.map((p) => {
-      let px = 52;
-      let m;
-      for (let i = 0; i < 6; i++) {
-        ctx.font = `600 ${px}px ${FALLBACK_FONT}`;
-        ctx.direction = p.rtl ? "rtl" : "ltr";
-        m = ctx.measureText(p.text);
-        const ink = (m.actualBoundingBoxAscent || px * 0.8) + (m.actualBoundingBoxDescent || px * 0.2);
-        if (ink <= CELL - PAD * 1.4) break;
-        px *= (CELL - PAD * 1.4) / ink;
-      }
-      const inkW = Math.ceil((m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || m.width));
-      return { ...p, px, w: Math.max(40, inkW + PAD * 2) };
-    });
+    ctx.font = FONT_STACK;
+    const m = ctx.measureText("I Love You");
+    const inkW = Math.ceil((m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || m.width));
+    const cellW = inkW + PAD * 2;
+    const H = 256;
 
-    let sx = 0, sy = 0;
-    for (const e of measured) {
-      if (sx + e.w > ATLAS_W) { sx = 0; sy += CELL; }
-      e.x = sx;
-      e.y = sy;
-      sx += e.w;
-    }
-
-    const H = THREE.MathUtils.ceilPowerOfTwo(sy + CELL);
     canvas.width = ATLAS_W;
     canvas.height = H;
     ctx.clearRect(0, 0, ATLAS_W, H);
     ctx.fillStyle = "#ffffff";
     ctx.textBaseline = "middle";
+    ctx.font = FONT_STACK;
+    ctx.textAlign = "left";
+    ctx.fillText("I Love You", PAD + (m.actualBoundingBoxLeft || 0), CELL / 2);
 
-    const entries = measured.map((e, i) => {
-      ctx.font = `600 ${e.px}px ${FALLBACK_FONT}`;
-      ctx.direction = e.rtl ? "rtl" : "ltr";
-      ctx.textAlign = "left";
-      const m = ctx.measureText(e.text);
-      const left = e.x + PAD + (m.actualBoundingBoxLeft || 0);
-      ctx.fillText(e.text, e.rtl ? e.x + PAD - (m.actualBoundingBoxLeft || 0) : left, e.y + CELL / 2);
-      return {
-        id: i,
-        lang: e.lang,
-        text: e.text,
-        aspect: e.w / CELL,
-        uv: [e.x / ATLAS_W, 1 - (e.y + CELL) / H, (e.x + e.w) / ATLAS_W, 1 - e.y / H]
-      };
-    });
+    const entries = [{
+      id: 0,
+      lang: "English",
+      text: "I Love You",
+      aspect: cellW / CELL,
+      uv: [0, 1 - CELL / H, cellW / ATLAS_W, 1]
+    }];
 
     const atlasTex = new THREE.CanvasTexture(canvas);
     atlasTex.generateMipmaps = true;
@@ -536,25 +411,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     class Picker {
-      constructor(list, rnd) {
-        this.entries = list;
-        this.rnd = rnd;
-        this.bag = [];
-      }
-      refill() {
-        const b = this.entries.slice();
-        for (let i = b.length - 1; i > 0; i--) {
-          const j = Math.floor(this.rnd() * (i + 1));
-          [b[i], b[j]] = [b[j], b[i]];
-        }
-        this.bag.push(...b);
+      constructor(list) {
+        this.entry = list[0];
       }
       next(maxAspect = Infinity) {
-        if (this.bag.length < 24) this.refill();
-        for (let i = 0; i < 24; i++) {
-          if (this.bag[i].aspect <= maxAspect) return this.bag.splice(i, 1)[0];
-        }
-        return null;
+        return this.entry.aspect <= maxAspect ? this.entry : null;
       }
     }
 
@@ -647,10 +508,9 @@ document.addEventListener("DOMContentLoaded", () => {
       pCtx.out.push(w);
     }
 
-    // Build flower guides (density 0.65 keeps mobile & desktop 60fps smooth while looking rich)
-    const density = Math.min(window.innerWidth, window.innerHeight) < 700 ? 0.58 : 0.78;
+    const density = Math.min(window.innerWidth, window.innerHeight) < 700 ? 0.62 : 0.85;
     const rnd = rng32(11);
-    const pCtx = { rnd, picker: new Picker(entries, rnd), out: [] };
+    const pCtx = { rnd, picker: new Picker(entries), out: [] };
     const sp = (x) => x / Math.sqrt(density);
 
     const stemCurve = new THREE.CubicBezierCurve3(STEM.P0, STEM.P1, STEM.P2, STEM.P3);
@@ -896,7 +756,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Pack into GPU InstancedBufferGeometry attributes
     const words = pCtx.out;
     const count = words.length;
-    document.getElementById("lang-counter").textContent = `${count.toLocaleString()} words • 117 languages`;
+    document.getElementById("lang-counter").textContent = `"I Love You" × ${count.toLocaleString()}`;
 
     const A = (k) => new Float32Array(count * k);
     const at = {
@@ -918,7 +778,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ---------------------------------------------------------
-    // 3. Exact GLSL Shaders from wordShaders.js
+    // 3. GLSL Shaders (100% completion across all petals)
     // ---------------------------------------------------------
     const vertexShader = /* glsl */ `
       attribute vec3 iPos0, iPos1, iTan0, iTan1, iNrm0, iNrm1, iHinge;
@@ -953,17 +813,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         float local, uo, raw, rate;
         if (comp < 0.5) {
-          raw = (uGrow * 1.07 - iFrom.w) / 0.07;
+          raw = (uGrow * 1.15 - iFrom.w) / 0.08;
           rate = 1.5;
           uo = 1.0;
         } else if (comp < 1.5) {
-          raw = (uLeaf - iFrom.w * 0.72) / 0.28;
+          raw = (uLeaf * 1.15 - iFrom.w * 0.72) / 0.25;
           rate = 3.5;
-          uo = smoothstep(0.0, 1.0, clamp((uLeafOpen - iMeta.y * 0.6) / 0.4, 0.0, 1.0));
+          uo = smoothstep(0.0, 1.0, clamp((uLeafOpen * 1.2 - iMeta.y * 0.5) / 0.4, 0.0, 1.0));
         } else {
-          raw = (uAssemble - iFrom.w * 0.94) / 0.06;
+          raw = (uAssemble * 1.15 - iFrom.w * 0.90) / 0.08;
           rate = 1.8;
-          uo = comp < 2.5 ? 1.0 : smoothstep(0.0, 1.0, clamp((uBloom - iMeta.y) / 0.26, 0.0, 1.0));
+          uo = comp < 2.5 ? 1.0 : smoothstep(0.0, 1.0, clamp((uBloom * 1.25 - iMeta.y) / 0.25, 0.0, 1.0));
         }
         local = clamp(raw, 0.0, 1.0);
         vElec = raw < 1.0 ? 1.0 : exp(-(raw - 1.0) * rate);
@@ -1068,7 +928,6 @@ document.addEventListener("DOMContentLoaded", () => {
     controls.maxPolarAngle = Math.PI / 2 - 0.04;
     controls.enablePan = false;
 
-    // Glossy Black Planar Mirror Floor
     const mirror = new Reflector(new THREE.PlaneGeometry(80, 80), {
       clipBias: 0.003,
       textureWidth: Math.floor(width * 1.5),
@@ -1078,7 +937,6 @@ document.addEventListener("DOMContentLoaded", () => {
     mirror.rotation.x = -Math.PI / 2;
     scene.add(mirror);
 
-    // Instanced Typography Mesh
     const basePlane = new THREE.PlaneGeometry(1, 1, 8, 1);
     const instGeo = new THREE.InstancedBufferGeometry();
     instGeo.index = basePlane.index;
@@ -1119,7 +977,6 @@ document.addEventListener("DOMContentLoaded", () => {
     flowerMesh.frustumCulled = false;
     scene.add(flowerMesh);
 
-    // Warm Floating Air Motes
     const dustCount = 350;
     const dustPos = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
@@ -1135,7 +992,6 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     scene.add(dustPoints);
 
-    // GSAP Master Growth Timeline (Compressed smoothly to 18s so she sees full bloom quickly, then free orbit)
     const cam = { radius: 4.5, az: 32, el: 14, follow: 1, ty: 1.2 };
     const camTarget = new THREE.Vector3(0, 1, 0);
     const tmp = new THREE.Vector3();
@@ -1162,17 +1018,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      tl.to(uniforms.uAssemble, { value: 1, duration: 13, ease: "none" }, 4.5)
-        .to(uniforms.uBudScale, { value: 1, duration: 6.5, ease: "power1.inOut" }, 0.3)
-        .to(uniforms.uGrow, { value: 1, duration: 8.5, ease: "sine.inOut" }, 0.6)
-        .to(uniforms.uLeaf, { value: 1, duration: 5.5, ease: "sine.inOut" }, 2.5)
-        .to(uniforms.uLeafOpen, { value: 1, duration: 5.0, ease: "sine.inOut" }, 5.0)
-        .to(uniforms.uBloom, { value: 1, duration: 8.5, ease: "sine.inOut" }, 6.0)
-        .to(uniforms.uSway, { value: 1, duration: 3.0, ease: "sine.inOut" }, 13.0)
-        .to(cam, { radius: 7.4, az: 68, el: 15, duration: 6.5, ease: "sine.inOut" }, 0)
-        .to(cam, { radius: 9.6, az: 118, el: 22, duration: 4.5, ease: "sine.inOut" }, 6.5)
-        .to(cam, { radius: 11.2, az: 172, el: 28, follow: 0.55, ty: 5.4, duration: 4.5, ease: "sine.inOut" }, 11.0)
-        .to(cam, { radius: 15.5, az: 220, el: 12, follow: 0, ty: 3.6, duration: 3.0, ease: "sine.inOut" }, 15.5);
+      tl.to(uniforms.uAssemble, { value: 1, duration: 11, ease: "none" }, 3.5)
+        .to(uniforms.uBudScale, { value: 1, duration: 6.0, ease: "power1.inOut" }, 0.3)
+        .to(uniforms.uGrow, { value: 1, duration: 7.5, ease: "sine.inOut" }, 0.5)
+        .to(uniforms.uLeaf, { value: 1, duration: 5.0, ease: "sine.inOut" }, 2.0)
+        .to(uniforms.uLeafOpen, { value: 1, duration: 4.5, ease: "sine.inOut" }, 4.5)
+        .to(uniforms.uBloom, { value: 1, duration: 8.0, ease: "sine.inOut" }, 5.5)
+        .to(uniforms.uSway, { value: 1, duration: 2.5, ease: "sine.inOut" }, 12.5)
+        .to(cam, { radius: 7.4, az: 68, el: 15, duration: 6.0, ease: "sine.inOut" }, 0)
+        .to(cam, { radius: 9.6, az: 118, el: 22, duration: 4.0, ease: "sine.inOut" }, 6.0)
+        .to(cam, { radius: 11.2, az: 172, el: 28, follow: 0.55, ty: 5.4, duration: 4.0, ease: "sine.inOut" }, 10.0)
+        .to(cam, { radius: 15.5, az: 220, el: 12, follow: 0, ty: 3.6, duration: 2.5, ease: "sine.inOut" }, 14.0);
     }
 
     startTimeline();
