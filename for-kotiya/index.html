@@ -59,14 +59,14 @@
 
       <div class="form-group">
         <label for="codename-input">Enter Your Codename</label>
-        <input type="text" id="codename-input" placeholder="What do I call you?" autocomplete="off" spellcheck="false" />
+        <input type="text" id="codename-input" placeholder="awwwww! Who are you ?" autocomplete="off" spellcheck="false" />
       </div>
 
       <button type="button" id="name-next-btn" class="btn-pastel">Continue →</button>
     </section>
 
     <!-- =====================================================
-         PAGE 2: HEIGHT SLIDER ONLY (4.1 to 5.5)
+         PAGE 2: HEIGHT SLIDER ONLY (Starts at 4.1 -> 5.5)
          ===================================================== -->
     <section id="page-height" class="card screen hidden">
       <div class="badge-pill">📏 STEP 2 • HEIGHT VERIFICATION</div>
@@ -82,10 +82,10 @@
       <div class="form-group">
         <div class="slider-header">
           <label for="height-slider">Your Real Height</label>
-          <span id="height-readout" class="height-badge">5.0 ft</span>
+          <span id="height-readout" class="height-badge">4.1 ft</span>
         </div>
-        <!-- Steps 0..14 map cleanly to 4.1, 4.2, 4.3 ... 5.5 -->
-        <input type="range" id="height-slider" min="0" max="14" value="9" step="1" />
+        <!-- value="0" starts the slider at 4.1 -->
+        <input type="range" id="height-slider" min="0" max="14" value="0" step="1" />
         <div class="slider-ticks">
           <span>4.1</span>
           <span>4.5</span>
