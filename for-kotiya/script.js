@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================
-  // INTERACTIVE CAT PETTING + SOFT PURR SOUND (Web Audio API)
+  // INTERACTIVE CAT PETTING + SOFT PURR SOUND
   // =========================================================
   const particleLayer = document.getElementById("pet-particles");
   let audioCtx = null;
@@ -38,84 +38,84 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  document.getElementById("verify-cat-stage").addEventListener("click", (e) => {
-    playSoftMeow();
-    spawnPetParticles(e.clientX, e.clientY, ["🌼", "💛", "🐾"]);
-  });
-
-  document.getElementById("doodle-cat-box").addEventListener("click", (e) => {
-    playSoftMeow();
-    spawnPetParticles(e.clientX, e.clientY, ["🌼", "💖", "🐾"]);
+  ["cat-stage-1", "cat-stage-2", "doodle-cat-box"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("click", (e) => {
+        playSoftMeow();
+        spawnPetParticles(e.clientX, e.clientY, ["🌼", "💛", "🐾"]);
+      });
+    }
   });
 
   // =========================================================
-  // PAGE 1: HEIGHT SLIDER & "KOTIYA" VERIFICATION
+  // BOMBASTIC SIDE-EYE POP-UP HELPER
   // =========================================================
-  // Index 6 corresponds to 4'10" (4.10 ft)
-  const HEIGHT_STEPS = [
-    "4'4\" (4.04 ft)", "4'5\" (4.05 ft)", "4'6\" (4.06 ft)", "4'7\" (4.07 ft)",
-    "4'8\" (4.08 ft)", "4'9\" (4.09 ft)", "4'10\" (4.10 ft)", "4'11\" (4.11 ft)",
-    "5'0\" (5.00 ft)", "5'1\" (5.01 ft)", "5'2\" (5.02 ft)", "5'3\" (5.03 ft)",
-    "5'4\" (5.04 ft)", "5'5\" (5.05 ft)", "5'6\" (5.06 ft)", "5'7\" (5.07 ft)",
-    "5'8\" (5.08 ft)", "5'9\" (5.09 ft)", "5'10\" (5.10 ft)"
+  const roastModal = document.getElementById("roast-modal");
+  const roastModalMsg = document.getElementById("roast-modal-msg");
+  const tryAgainBtn = document.getElementById("try-again-btn");
+
+  function showRoastPopup(message) {
+    roastModalMsg.textContent = message;
+    roastModal.classList.remove("hidden");
+  }
+
+  tryAgainBtn.addEventListener("click", () => {
+    roastModal.classList.add("hidden");
+  });
+
+  // =========================================================
+  // PAGE 1: CODENAME CHECK ONLY ("Kotiya")
+  // =========================================================
+  const codenameInput = document.getElementById("codename-input");
+
+  document.getElementById("name-next-btn").addEventListener("click", () => {
+    const rawName = codenameInput.value.trim();
+    if (rawName.toLowerCase() === "kotiya") {
+      document.getElementById("page-name").classList.add("hidden");
+      document.getElementById("page-height").classList.remove("hidden");
+    } else {
+      showRoastPopup("Nope, this doesn't suit your personality at all");
+    }
+  });
+
+  // =========================================================
+  // PAGE 2: HEIGHT SLIDER ONLY (4.1, 4.2, 4.3 ... 5.5)
+  // =========================================================
+  const HEIGHT_VALUES = [
+    "4.1", "4.2", "4.3", "4.4", "4.5",
+    "4.6", "4.7", "4.8", "4.9", "4.10",
+    "5.1", "5.2", "5.3", "5.4", "5.5"
   ];
-  const TARGET_HEIGHT_IDX = 6; // 4'10"
+  const CORRECT_HEIGHT = "4.10";
+
+  const HEIGHT_ROASTS = [
+    "Stop lying, even with heels on you're nowhere near that tall.",
+    "Why are you capping so hard? Slide back down to reality.",
+    "Nice try stretching your height, I know you're pocket-sized.",
+    "Caught in 4K lying about your height. Try again, shorty."
+  ];
+  let heightRoastIdx = 0;
 
   const heightSlider = document.getElementById("height-slider");
   const heightReadout = document.getElementById("height-readout");
-  const heightRoast = document.getElementById("height-roast");
-  const verifyCatImg = document.getElementById("verify-cat-img");
-  const codenameInput = document.getElementById("codename-input");
-  const nameRoast = document.getElementById("name-roast");
 
-  function updateHeightUI() {
-    const idx = Number(heightSlider.value);
-    heightReadout.textContent = HEIGHT_STEPS[idx];
-
-    if (idx === TARGET_HEIGHT_IDX) {
-      verifyCatImg.src = "assets/flower-cat.png";
-      heightRoast.classList.add("hidden");
-    } else {
-      // Bombastic side-eye on EVERY height except 4'10"
-      verifyCatImg.src = "assets/side-eye-cat.jpg";
-      heightRoast.classList.remove("hidden");
-      heightRoast.textContent = idx > TARGET_HEIGHT_IDX
-        ? `👀 Bombastic side eye... ${HEIGHT_STEPS[idx]}? Even on tiptoes you're not fooling anyone, stop capping!`
-        : `👀 Bombastic side eye... ${HEIGHT_STEPS[idx]}? Okay you're smol, but don't shrink yourself even more!`;
-    }
+  function updateHeightLabel() {
+    const val = HEIGHT_VALUES[Number(heightSlider.value)];
+    heightReadout.textContent = `${val} ft`;
   }
 
-  heightSlider.addEventListener("input", updateHeightUI);
-  updateHeightUI();
+  heightSlider.addEventListener("input", updateHeightLabel);
+  updateHeightLabel();
 
-  document.getElementById("verify-btn").addEventListener("click", () => {
-    const rawName = codenameInput.value.trim();
-    const idx = Number(heightSlider.value);
-    let valid = true;
-
-    if (rawName.toLowerCase() !== "kotiya") {
-      valid = false;
-      nameRoast.classList.remove("hidden");
-      nameRoast.textContent = rawName.toLowerCase() === "naina"
-        ? "🙄 'Naina' is your government name. Enter the nickname that actually suits your personality!"
-        : "🤨 Nope, this doesn't suit your personality at all. Enter what I actually call you!";
-      codenameInput.classList.remove("shake");
-      void codenameInput.offsetWidth;
-      codenameInput.classList.add("shake");
-    } else {
-      nameRoast.classList.add("hidden");
-    }
-
-    if (idx !== TARGET_HEIGHT_IDX) {
-      valid = false;
-      updateHeightUI();
-      verifyCatImg.classList.remove("shake");
-      void verifyCatImg.offsetWidth;
-      verifyCatImg.classList.add("shake");
-    }
-
-    if (valid) {
+  document.getElementById("height-next-btn").addEventListener("click", () => {
+    const chosen = HEIGHT_VALUES[Number(heightSlider.value)];
+    if (chosen === CORRECT_HEIGHT) {
       startSmolScan();
+    } else {
+      const roast = HEIGHT_ROASTS[heightRoastIdx % HEIGHT_ROASTS.length];
+      heightRoastIdx++;
+      showRoastPopup(roast);
     }
   });
 
@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // TRANSITION: "SMOL HUMAN" LOADING SCAN
   // =========================================================
   function startSmolScan() {
-    document.getElementById("page-verify").classList.add("hidden");
+    document.getElementById("page-height").classList.add("hidden");
     document.getElementById("page-scan").classList.remove("hidden");
 
     const bar = document.getElementById("scan-bar-fill");
@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // PAGE 2: 7-STAGE "DO YOU LOVE ME?" ESCALATION
+  // PAGE 3: 7-STAGE "DO YOU LOVE ME?" ESCALATION
   // =========================================================
   let noCount = 0;
   const noBtn = document.getElementById("no-btn");
@@ -223,7 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
   noBtn.addEventListener("click", () => {
     noCount++;
 
-    // Play sad violin music
     sadAudio.currentTime = 0;
     sadAudio.play().catch(() => {});
 
@@ -234,7 +233,6 @@ document.addEventListener("DOMContentLoaded", () => {
       loveQuestion.textContent = noCount >= 4 ? "Why are you doing this to me?! 😭" : "Do you love me? 🥺";
       loveSubtext.textContent = `Wrong button pressed (${noCount}/7)...`;
 
-      // Grow Yes button smoothly each time
       const scale = 1 + noCount * 0.28;
       const padV = 13 + noCount * 5;
       const padH = 26 + noCount * 10;
@@ -242,7 +240,6 @@ document.addEventListener("DOMContentLoaded", () => {
       yesBtn.style.fontSize = `${17 + noCount * 3}px`;
       yesBtn.style.transform = `scale(${Math.min(scale, 1.45)})`;
     } else {
-      // 7th No tap: Yes button takes over the entire screen
       yesBtn.classList.add("fullscreen-takeover");
       yesBtn.textContent = "YES I LOVE YOU! 💖";
       noBtn.classList.add("hidden");
@@ -255,11 +252,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const happyVideo = document.getElementById("happy-cat-video");
 
   yesBtn.addEventListener("click", () => {
-    // Stop sad audio immediately
     sadAudio.pause();
     sadAudio.currentTime = 0;
 
-    // Burst pink hearts & yellow flowers across the screen
     for (let i = 0; i < 36; i++) {
       setTimeout(() => {
         spawnPetParticles(
@@ -273,13 +268,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("page-love-check").classList.add("hidden");
     document.getElementById("page-happy").classList.remove("hidden");
 
-    // Play happy cat video with sound
     happyVideo.currentTime = 0;
     happyVideo.play().catch(() => {});
   });
 
   // =========================================================
-  // PAGE 4: 3D "I LOVE YOU" FLOWER FINALE + RECEIPT
+  // PAGE 5: 3D "I LOVE YOU" FLOWER FINALE + RECEIPT
   // =========================================================
   const loveAudio = document.getElementById("love-audio");
   const toggleMusicBtn = document.getElementById("toggle-music-btn");
@@ -289,7 +283,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("page-happy").classList.add("hidden");
     document.getElementById("page-finale").classList.remove("hidden");
 
-    // Populate Verification Receipt dynamically
     const receiptField = document.getElementById("no-attempts-display");
     if (noCount === 0) {
       receiptField.innerHTML = `<strong class="instant-yes">0 times — Said YES at once! 💖</strong>`;
@@ -316,9 +309,6 @@ document.addEventListener("DOMContentLoaded", () => {
     location.reload();
   });
 
-  // =========================================================
-  // 3D BLOOMING FLOWER MADE OF "I LOVE YOU" IN MANY LANGUAGES
-  // =========================================================
   function startLoveFlowerAnimation() {
     const canvas = document.getElementById("love-flower-canvas");
     const ctx = canvas.getContext("2d");
@@ -339,7 +329,6 @@ document.addEventListener("DOMContentLoaded", () => {
       "ฉันรักคุณ", "Te iubesc", "Kocham Cię", "Jeg elsker dig", "Miluji tě"
     ];
 
-    // Generate 3D lotus/rose petal points arranged in golden-angle spirals
     const points = [];
     const totalPoints = 190;
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -348,7 +337,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const t = i / totalPoints;
       const radius = 14 + Math.sqrt(t) * 125;
       const angle = i * goldenAngle;
-      // Cupped petal curve in 3D Z-space
       const petalWave = Math.sin(angle * 5) * 14 * t;
       const z = Math.cos(t * Math.PI * 0.85) * 55 + petalWave;
 
@@ -357,8 +345,8 @@ document.addEventListener("DOMContentLoaded", () => {
         y: Math.sin(angle) * radius,
         z: z,
         text: PHRASES[i % PHRASES.length],
-        hue: 325 + (t * 35), // Soft blush pink to deep rose
-        lightness: 88 - (t * 28)
+        hue: 335 + (t * 20),
+        lightness: 92 - (t * 18)
       });
     }
 
@@ -371,10 +359,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const h = canvas.getBoundingClientRect().height;
       ctx.clearRect(0, 0, w, h);
 
-      // Soft glowing core
       const grad = ctx.createRadialGradient(w / 2, h / 2, 5, w / 2, h / 2, 130);
-      grad.addColorStop(0, "rgba(244, 114, 182, 0.35)");
-      grad.addColorStop(1, "rgba(244, 114, 182, 0)");
+      grad.addColorStop(0, "rgba(248, 182, 205, 0.35)");
+      grad.addColorStop(1, "rgba(248, 182, 205, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
@@ -386,17 +373,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const cosX = Math.cos(rotX);
       const sinX = Math.sin(rotX);
 
-      // Project 3D coordinates to 2D screen space
       const projected = points.map((p) => {
         const px = p.x * bloomProgress;
         const py = p.y * bloomProgress;
         const pz = p.z * bloomProgress;
 
-        // Rotate around Y
         const x1 = px * cosY - pz * sinY;
         const z1 = pz * cosY + px * sinY;
 
-        // Rotate around X
         const y2 = py * cosX - z1 * sinX;
         const z2 = z1 * cosX + py * sinX;
 
@@ -409,11 +393,10 @@ document.addEventListener("DOMContentLoaded", () => {
           z: z2,
           scale: scale,
           text: p.text,
-          color: `hsl(${p.hue}, 90%, ${p.lightness}%)`
+          color: `hsl(${p.hue}, 85%, ${p.lightness}%)`
         };
       });
 
-      // Depth-sort back to front
       projected.sort((a, b) => b.z - a.z);
 
       ctx.textAlign = "center";
