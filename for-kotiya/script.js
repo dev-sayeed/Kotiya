@@ -254,7 +254,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDoodleCryStage(noCount);
 
     if (noCount < 7) {
-      // Keep "No" button label intact and show the line above the options
       noBtn.textContent = "No";
       loveQuestion.textContent = noCount >= 4 ? "Why are you doing this to me?! 😭" : "Do you love me? 🥺";
       loveSubtext.textContent = NO_LINES[noCount - 1];
@@ -346,11 +345,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("three-flower-container");
     container.innerHTML = "";
 
-    // Only "I Love You" used across the entire flower
-    const LANGUAGES = [
-      { lang: "English", text: "I Love You" }
-    ];
-
     // ---------------------------------------------------------
     // 1. High-Contrast Texture Atlas for "I Love You"
     // ---------------------------------------------------------
@@ -359,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ATLAS_W = 1024;
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
-    const FONT_STACK = '600 76px "Cormorant Garamond", "Georgia", "Times New Roman", serif';
+    const FONT_STACK = '700 76px "Cormorant Garamond", "Georgia", "Times New Roman", serif';
 
     ctx.font = FONT_STACK;
     const m = ctx.measureText("I Love You");
@@ -430,14 +424,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return new THREE.Color(stops[stops.length - 1][1]);
     };
 
+    // High-visibility luminous colors so stem, leaves, and petals pop clearly
     const PAL = {
-      petal: [[0, "#3f0619"], [0.2, "#7c0f38"], [0.42, "#bf1f5c"], [0.64, "#e4517f"], [0.84, "#f594b1"], [1, "#fcd6df"]],
-      innerPetal: [[0, "#4a0626"], [0.4, "#9a1050"], [0.75, "#d43c78"], [1, "#f287ac"]],
-      edge: [[0, "#f6a9bf"], [0.55, "#fbc9d3"], [1, "#f1cf9f"]],
-      centre: [[0, "#fbedc8"], [0.5, "#ecc58a"], [1, "#c9607f"]],
-      stem: [[0, "#0d3524"], [0.5, "#1d6a45"], [1, "#4f9d6e"]],
-      leaf: [[0, "#13492f"], [0.45, "#2f8f5c"], [1, "#a8d8b0"]],
-      sepal: [[0, "#164a31"], [1, "#86c196"]]
+      petal: [[0, "#6b0d2d"], [0.22, "#a8184c"], [0.45, "#de2b6b"], [0.68, "#f46292"], [0.86, "#fba3c0"], [1, "#ffe0ea"]],
+      innerPetal: [[0, "#750d3a"], [0.4, "#bf1b63"], [0.75, "#eb4d8c"], [1, "#f99bc0"]],
+      edge: [[0, "#ffb3ca"], [0.55, "#ffd4e0"], [1, "#fae0b8"]],
+      centre: [[0, "#fff2cf"], [0.5, "#f7d094"], [1, "#e07798"]],
+      stem: [[0, "#198754"], [0.45, "#34d399"], [1, "#86efac"]],
+      leaf: [[0, "#10b981"], [0.45, "#4ade80"], [1, "#bbf7d0"]],
+      sepal: [[0, "#22c55e"], [1, "#a7f3d0"]]
     };
 
     const STEM = {
@@ -521,7 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const toWorld = (p) => p.applyMatrix4(headM);
     const sway = (P) => clamp(P.y / headBase.y, 0, 1.3);
 
-    // Stem
+    // Stem (thicker, high-definition cylinder of "I Love You" words)
     const SEG = 300;
     const frames = { normals: [], binormals: [] };
     let Nn = v3(1, 0, 0);
@@ -531,7 +526,7 @@ document.addEventListener("DOMContentLoaded", () => {
       frames.normals.push(Nn);
       frames.binormals.push(T.clone().cross(Nn).normalize());
     }
-    const stemR = (t) => 0.075 + 0.045 * Math.pow(1 - t, 1.4) + 0.06 * Math.pow(1 - smooth(t, 0, 0.05), 2);
+    const stemR = (t) => 0.13 + 0.065 * Math.pow(1 - t, 1.4) + 0.08 * Math.pow(1 - smooth(t, 0, 0.05), 2);
     const stemS = (rScale) => (t, ang) => {
       const tt = clamp(t, 0, 1);
       const c = stemCurve.getPoint(tt);
@@ -539,7 +534,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const r = stemR(tt) * rScale;
       return c.addScaledVector(frames.normals[i], Math.cos(ang) * r).addScaledVector(frames.binormals[i], Math.sin(ang) * r);
     };
-    for (const L of [{ n: 9, r: 1, tw: 1.7, c: 1 }, { n: 7, r: 0.7, tw: 1.25, c: 0.6 }]) {
+    for (const L of [{ n: 10, r: 1, tw: 1.7, c: 1.15 }, { n: 8, r: 0.72, tw: 1.25, c: 0.85 }]) {
       const S = stemS(L.r);
       for (let s = 0; s < L.n; s++) {
         const a0 = (s / L.n) * Math.PI * 2 + rnd() * 0.25;
@@ -547,9 +542,9 @@ document.addEventListener("DOMContentLoaded", () => {
           S,
           line: (t) => [t, a0 + L.tw * Math.PI * 2 * t],
           next: (t) => [t, a0 + (Math.PI * 2) / L.n + L.tw * Math.PI * 2 * t],
-          t0: 0.004, t1: 0.995, fill: 1.25, maxH: 0.14,
+          t0: 0.004, t1: 0.995, fill: 1.35, maxH: 0.18,
           decorate: (w) => {
-            const c = lerpColor(PAL.stem, w.tc + (rnd() - 0.5) * 0.18).multiplyScalar(L.c * (1 - 0.45 * smooth(w.tc, 0.85, 1)));
+            const c = lerpColor(PAL.stem, w.tc + (rnd() - 0.5) * 0.18).multiplyScalar(L.c);
             Object.assign(w, { comp: COMP.STEM, color: c, delay: w.tc, hinge: w.pose[1].P.clone(), sway: sway(w.pose[1].P) });
           }
         });
@@ -558,9 +553,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 3 Serrated Leaves
     const leaves = [
-      { t: 0.24, az: 205, L: 2.3, W: 0.66, elev: [80, 26], droop: [4, 46], fold: [1.2, 0.34], twist: 0.35 },
-      { t: 0.43, az: 28, L: 2.0, W: 0.58, elev: [82, 30], droop: [4, 42], fold: [1.2, 0.3], twist: -0.4 },
-      { t: 0.62, az: 118, L: 1.45, W: 0.44, elev: [84, 36], droop: [4, 36], fold: [1.2, 0.34], twist: 0.3 }
+      { t: 0.24, az: 205, L: 2.35, W: 0.72, elev: [80, 26], droop: [4, 46], fold: [1.2, 0.34], twist: 0.35 },
+      { t: 0.43, az: 28, L: 2.05, W: 0.62, elev: [82, 30], droop: [4, 42], fold: [1.2, 0.3], twist: -0.4 },
+      { t: 0.62, az: 118, L: 1.5, W: 0.48, elev: [84, 36], droop: [4, 36], fold: [1.2, 0.34], twist: 0.3 }
     ];
     leaves.forEach((lf, li) => {
       const base = stemCurve.getPoint(lf.t);
@@ -595,25 +590,24 @@ document.addEventListener("DOMContentLoaded", () => {
       const hinge = S(0, 0, 1);
       const deco = (kind) => (w) => {
         const [u, v] = w.ab;
-        const tone = kind === "rib" ? 0.92 : kind === "edge" ? 0.85 : 0.38 + 0.5 * Math.abs(v);
-        const c = lerpColor(PAL.leaf, tone + (rnd() - 0.5) * 0.1);
-        if (kind === "rib") c.multiplyScalar(1.1);
+        const tone = kind === "rib" ? 0.95 : kind === "edge" ? 0.9 : 0.45 + 0.5 * Math.abs(v);
+        const c = lerpColor(PAL.leaf, tone + (rnd() - 0.5) * 0.1).multiplyScalar(1.15);
         Object.assign(w, {
           comp: COMP.LEAF, color: c, hinge, sway: sway(hinge),
           delay: clamp(li * 0.14 + u * 0.5 + Math.abs(v) * 0.16 + rnd() * 0.08, 0, 1), open: li * 0.2
         });
       };
-      layLine(pCtx, { S, line: (t) => [t, 0], t0: 0.02, t1: 0.97, hScale: (t) => 0.035 + 0.045 * Math.sin(Math.PI * Math.min(1, t * 1.2)), decorate: deco("rib") });
+      layLine(pCtx, { S, line: (t) => [t, 0], t0: 0.02, t1: 0.97, hScale: (t) => 0.045 + 0.055 * Math.sin(Math.PI * Math.min(1, t * 1.2)), decorate: deco("rib") });
       const veins = Math.round(28 * Math.sqrt(density)), kk = 0.38, du = 0.98 / veins;
       for (const side of [-1, 1]) {
         for (let j = 0; j < veins; j++) {
           const u0 = j * du + 0.02;
           layLine(pCtx, {
             S, line: (t) => [u0 + kk * t, side * t], next: (t) => [u0 + du + kk * t, side * t],
-            t0: 0.07, t1: Math.min(0.93, (0.995 - u0) / kk), fill: 1.6, minH: 0.014, maxH: 0.12, decorate: deco("vein")
+            t0: 0.07, t1: Math.min(0.93, (0.995 - u0) / kk), fill: 1.6, minH: 0.014, maxH: 0.13, decorate: deco("vein")
           });
         }
-        layLine(pCtx, { S, line: (t) => [t, side * 0.985], t0: 0.03, t1: 0.985, hScale: () => 0.045, gap: 0.12, decorate: deco("edge") });
+        layLine(pCtx, { S, line: (t) => [t, side * 0.985], t0: 0.03, t1: 0.985, hScale: () => 0.055, gap: 0.12, decorate: deco("edge") });
       }
     });
 
@@ -658,7 +652,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
     }
 
-    const TINTS = [new THREE.Color("#9e0f3e"), new THREE.Color("#c2187a"), new THREE.Color("#f7c8d2"), new THREE.Color("#f2d9bf")];
+    const TINTS = [new THREE.Color("#b8144a"), new THREE.Color("#d91e85"), new THREE.Color("#f9cde0"), new THREE.Color("#f7dec4")];
     function drawPetal(P, comp, palette, k, dBase, openDelay) {
       const S = petalGuide(P);
       const tint = TINTS[Math.floor(rnd() * TINTS.length)], tintAmt = comp === COMP.PETAL ? 0.12 + rnd() * 0.22 : 0;
@@ -682,9 +676,9 @@ document.addEventListener("DOMContentLoaded", () => {
             fill: 1.42, minH: 0.012, maxH: 0.13,
             decorate: (w) => {
               const u = w.tc;
-              const tone = 0.06 + u * 0.78 + Math.abs(v0) * 0.08 + (rnd() - 0.5) * 0.12;
+              const tone = 0.08 + u * 0.78 + Math.abs(v0) * 0.08 + (rnd() - 0.5) * 0.12;
               const c = lerpColor(palette, tone);
-              c.lerp(tint, tintAmt).multiplyScalar((0.55 + 0.45 * smooth(u, 0, 0.55)) * (sheet ? 0.55 : 1));
+              c.lerp(tint, tintAmt).multiplyScalar((0.68 + 0.45 * smooth(u, 0, 0.55)) * (sheet ? 0.65 : 1.05));
               Object.assign(w, { comp, color: c, hinge, delay: clamp(dBase + u * 0.06 + rnd() * 0.04, 0, 1), open: openDelay, sway: 1, aux: k });
             }
           });
@@ -692,9 +686,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       for (const side of [-1, 1]) {
         layLine(pCtx, {
-          S, line: (t) => [t, side * 0.975], t0: 0.04, t1: 0.995, hScale: () => (comp === COMP.SEPAL ? 0.04 : 0.032 + 0.03 * k), gap: 0.1,
+          S, line: (t) => [t, side * 0.975], t0: 0.04, t1: 0.995, hScale: () => (comp === COMP.SEPAL ? 0.048 : 0.034 + 0.03 * k), gap: 0.1,
           decorate: (w) => {
-            const c = comp === COMP.SEPAL ? lerpColor(PAL.sepal, 0.9) : lerpColor(PAL.edge, rnd() * 0.7 + 0.3 * w.tc).lerp(tint, tintAmt).multiplyScalar(0.62 + 0.18 * k);
+            const c = comp === COMP.SEPAL ? lerpColor(PAL.sepal, 0.92).multiplyScalar(1.15) : lerpColor(PAL.edge, rnd() * 0.7 + 0.3 * w.tc).lerp(tint, tintAmt).multiplyScalar(0.75 + 0.2 * k);
             Object.assign(w, { comp, color: c, hinge, delay: clamp(dBase + 0.03 + w.tc * 0.05, 0, 1), open: openDelay, sway: 1, aux: k });
           }
         });
@@ -746,7 +740,7 @@ document.addEventListener("DOMContentLoaded", () => {
           hScale: (t) => 0.55 + 0.45 * t,
           decorate: (w) => {
             const t = w.ab[0] / d.R;
-            const c = lerpColor(PAL.centre, t * 0.9 + (rnd() - 0.5) * 0.12).multiplyScalar(0.8 + 0.2 * t);
+            const c = lerpColor(PAL.centre, t * 0.9 + (rnd() - 0.5) * 0.12).multiplyScalar(0.9 + 0.2 * t);
             Object.assign(w, { comp: COMP.CENTRE, color: c, hinge: w.pose[1].P.clone(), delay: clamp(0.92 - 0.14 - di * 0.02 + rnd() * 0.02, 0, 1), sway: 1 });
           }
         });
@@ -778,7 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ---------------------------------------------------------
-    // 3. GLSL Shaders (100% completion across all petals)
+    // 3. GLSL Shaders (100% completion + high stem/leaf visibility)
     // ---------------------------------------------------------
     const vertexShader = /* glsl */ `
       attribute vec3 iPos0, iPos1, iTan0, iTan1, iNrm0, iNrm1, iHinge;
@@ -827,7 +821,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         local = clamp(raw, 0.0, 1.0);
         vElec = raw < 1.0 ? 1.0 : exp(-(raw - 1.0) * rate);
-        vNeon = comp < 1.5 ? vec3(0.18, 1.0, 0.42) : mix(vec3(1.0, 0.1, 0.5), vec3(1.0, 0.28, 0.78), seed);
+        vNeon = comp < 1.5 ? vec3(0.25, 1.0, 0.55) : mix(vec3(1.0, 0.15, 0.55), vec3(1.0, 0.35, 0.82), seed);
 
         vec3 d0 = iPos0 - iHinge, d1 = iPos1 - iHinge;
         vec3 target = iHinge + normalize(mix(d0, d1, uo) + 1e-6) * mix(length(d0), length(d1), uo);
@@ -871,9 +865,11 @@ document.addEventListener("DOMContentLoaded", () => {
         vec3 V = normalize(cameraPosition - wp);
         vec3 L = normalize(vec3(0.45, 0.85, 0.55));
         float diff = abs(dot(N, L));
-        float rim = pow(1.0 - abs(dot(N, V)), 3.0);
+        float rim = pow(1.0 - abs(dot(N, V)), 2.5);
         vec3 base = iColor.rgb;
-        vColor = base * (0.35 + 0.85 * diff) * vec3(1.0, 0.95, 0.97) + vec3(1.0, 0.86, 0.62) * rim * 0.16 * (0.3 + dot(base, vec3(0.33)));
+        // Boost ambient light on stem/leaves (comp < 1.5) so they are always clearly legible
+        float minLight = comp < 1.5 ? 0.85 : 0.48;
+        vColor = base * (minLight + 0.75 * diff) * vec3(1.0, 0.96, 0.98) + vec3(1.0, 0.88, 0.72) * rim * 0.22;
         if (wp.y < 0.0) vVis = 0.0;
 
         gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
@@ -893,10 +889,10 @@ document.addEventListener("DOMContentLoaded", () => {
         float x = gl_FrontFacing ? vUv.x : 1.0 - vUv.x;
         vec2 uv = vec2(mix(vRect.x, vRect.z, x), mix(vRect.y, vRect.w, vUv.y));
         float a = texture2D(uMap, uv).a;
-        float th = mix(0.95, 0.38, vVis);
-        float cov = smoothstep(th - 0.16, th + 0.16, a);
+        float th = mix(0.95, 0.34, vVis);
+        float cov = smoothstep(th - 0.18, th + 0.18, a);
         if (cov < 0.01) discard;
-        vec3 col = vColor * (1.0 + 0.45 * vFly) + vec3(1.0, 0.9, 0.75) * 0.1 * vFly;
+        vec3 col = vColor * (1.12 + 0.45 * vFly) + vec3(1.0, 0.9, 0.75) * 0.1 * vFly;
         col = mix(col, vNeon * 1.45, vElec * 0.92);
         gl_FragColor = vec4(col, cov);
       }
@@ -909,7 +905,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const height = container.clientHeight || 380;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color("#070306");
-    scene.fog = new THREE.FogExp2("#070306", 0.025);
+    scene.fog = new THREE.FogExp2("#070306", 0.02);
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.05, 250);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -932,7 +928,7 @@ document.addEventListener("DOMContentLoaded", () => {
       clipBias: 0.003,
       textureWidth: Math.floor(width * 1.5),
       textureHeight: Math.floor(height * 1.5),
-      color: 0x22171e
+      color: 0x2b1d26
     });
     mirror.rotation.x = -Math.PI / 2;
     scene.add(mirror);
@@ -1028,7 +1024,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .to(cam, { radius: 7.4, az: 68, el: 15, duration: 6.0, ease: "sine.inOut" }, 0)
         .to(cam, { radius: 9.6, az: 118, el: 22, duration: 4.0, ease: "sine.inOut" }, 6.0)
         .to(cam, { radius: 11.2, az: 172, el: 28, follow: 0.55, ty: 5.4, duration: 4.0, ease: "sine.inOut" }, 10.0)
-        .to(cam, { radius: 15.5, az: 220, el: 12, follow: 0, ty: 3.6, duration: 2.5, ease: "sine.inOut" }, 14.0);
+        .to(cam, { radius: 15.0, az: 220, el: 18, follow: 0, ty: 3.4, duration: 2.5, ease: "sine.inOut" }, 14.0);
     }
 
     startTimeline();
