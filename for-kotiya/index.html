@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>For Kotiya 🌸</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <!-- Watercolor Pastel Pink & White Tulip Backdrop -->
@@ -38,14 +38,11 @@
     </svg>
   </div>
 
-  <!-- Floating Pet Particles -->
   <div id="pet-particles" class="pet-particles" aria-hidden="true"></div>
 
   <main class="app-wrapper">
 
-    <!-- =====================================================
-         PAGE 1: CODENAME CHECK ONLY
-         ===================================================== -->
+    <!-- PAGE 1: CODENAME CHECK ONLY -->
     <section id="page-name" class="card screen active">
       <div class="badge-pill">🔒 STEP 1 • IDENTITY CHECK</div>
 
@@ -65,9 +62,7 @@
       <button type="button" id="name-next-btn" class="btn-pastel">Continue →</button>
     </section>
 
-    <!-- =====================================================
-         PAGE 2: HEIGHT SLIDER ONLY (Starts at 4.1 -> 5.5)
-         ===================================================== -->
+    <!-- PAGE 2: HEIGHT SLIDER ONLY (Starts at 4.1 -> 5.5) -->
     <section id="page-height" class="card screen hidden">
       <div class="badge-pill">📏 STEP 2 • HEIGHT VERIFICATION</div>
 
@@ -84,7 +79,6 @@
           <label for="height-slider">Your Real Height</label>
           <span id="height-readout" class="height-badge">4.1 ft</span>
         </div>
-        <!-- value="0" starts the slider at 4.1 -->
         <input type="range" id="height-slider" min="0" max="14" value="0" step="1" />
         <div class="slider-ticks">
           <span>4.1</span>
@@ -97,9 +91,7 @@
       <button type="button" id="height-next-btn" class="btn-pastel">Verify Height ✨</button>
     </section>
 
-    <!-- =====================================================
-         TRANSITION: "SMOL HUMAN" LOADING SCAN
-         ===================================================== -->
+    <!-- TRANSITION: "SMOL HUMAN" LOADING SCAN -->
     <section id="page-scan" class="card screen hidden">
       <div class="cat-stage">
         <img src="assets/flower-cat.png" alt="Scanning cat" class="cat-photo small-cat" />
@@ -115,9 +107,7 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         PAGE 3: SECURITY CHECK ("DO YOU LOVE ME?" - 7 STAGES)
-         ===================================================== -->
+    <!-- PAGE 3: SECURITY CHECK ("DO YOU LOVE ME?" - 7 STAGES) -->
     <section id="page-love-check" class="card screen hidden">
       <div class="badge-pill">🚨 FINAL SECURITY CHECK</div>
 
@@ -157,38 +147,35 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         PAGE 4: HAPPY CAT CELEBRATION + SURPRISE BUTTON
-         ===================================================== -->
+    <!-- PAGE 4: HAPPY CAT CELEBRATION + SURPRISE BUTTON -->
     <section id="page-happy" class="card screen hidden">
       <div class="badge-pill">🎉 ACCESS GRANTED</div>
       <h1>I KNEW IT!! 🥰</h1>
       <p class="subtitle">Best decision ever, Kotiya.</p>
 
       <div class="video-frame">
-        <video id="happy-cat-video" src="assets/happy-cat.mp4" playsinline loop></video>
+        <video id="happy-cat-video" src="assets/happy-cat.mp4?v=3" playsinline loop></video>
       </div>
 
       <button type="button" id="open-surprise-btn" class="btn-pastel glow-btn">Open the Surprise 🎁</button>
     </section>
 
-    <!-- =====================================================
-         PAGE 5: 3D BLOOMING "I LOVE YOU" FLOWER + RECEIPT
-         ===================================================== -->
+    <!-- PAGE 5: 3D PEONY-ROSE MADE OF "I LOVE YOU" IN 117 LANGUAGES -->
     <section id="page-finale" class="finale-screen hidden">
       <div class="flower-card">
         <div class="flower-hud">
-          <span class="hud-title">For My Kotiya 🌸</span>
-          <span id="lang-counter" class="hud-counter">22,186 sentences · 117 languages</span>
+          <span class="hud-title">the language of love 🌸</span>
+          <span class="hud-counter">22,186 sentences · 117 languages</span>
         </div>
 
-        <canvas id="love-flower-canvas"></canvas>
+        <div id="three-flower-container" class="three-flower-box"></div>
 
         <p class="poetic-quote">“Love has no language, yet every language knows how to express it.”</p>
 
         <div class="audio-controls">
           <button type="button" id="toggle-music-btn" class="btn-mini">🔊 Music Playing</button>
-          <button type="button" id="replay-all-btn" class="btn-mini">↻ Replay</button>
+          <button type="button" id="rebloom-btn" class="btn-mini">🌸 Re-Bloom</button>
+          <button type="button" id="replay-all-btn" class="btn-mini">↻ Restart</button>
         </div>
       </div>
 
@@ -214,16 +201,14 @@
           </span>
         </div>
         <div class="receipt-footer">
-          Issued with infinite love • Valid Forever
+          Made with 💖 by sayeed • Valid Forever
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- =====================================================
-       BOMBASTIC SIDE-EYE POP-UP MODAL (ONLY ON WRONG INPUT)
-       ===================================================== -->
+  <!-- BOMBASTIC SIDE-EYE POP-UP MODAL -->
   <div id="roast-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <img src="assets/side-eye-cat.jpg" alt="Bombastic side eye cat" class="modal-cat-img" />
@@ -236,6 +221,8 @@
   <audio id="sad-audio" src="assets/sad-violin.mp3" preload="auto"></audio>
   <audio id="love-audio" src="assets/love-song.mp3" loop preload="auto"></audio>
 
-  <script src="script.js"></script>
+  <!-- Three.js (Matching v0.169.0 from your source PDF) -->
+  <script src="https://unpkg.com/three@0.169.0/build/three.min.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
